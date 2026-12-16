@@ -20,6 +20,6 @@ describe("voluntary merit demo",()=>{
   s=updateMerit(s,"formacao","Devolvido para correcção","16/12/2026");
   expect(starCount(s)).toBe(0);
   s=updateMerit(s,"formacao","Submetido","16/12/2026");
-  expect(s.contributions[0].status).toBe("Pendente");
+  expect(s.contributions[0]?.status).toBe("Pendente");
  });
 });

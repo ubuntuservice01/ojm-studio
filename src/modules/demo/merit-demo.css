@@ -1,0 +1,6 @@
+@media print {
+  body:has(#merit-certificate) * {visibility:hidden!important;}
+  body:has(#merit-certificate) #merit-certificate,
+  body:has(#merit-certificate) #merit-certificate * {visibility:visible!important;}
+  #merit-certificate {position:absolute;left:0;top:0;width:100%;margin:0;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+}

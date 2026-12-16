@@ -1,6 +1,6 @@
 // Synthetic, non-identifying examples only. Never insert production data here.
 export type DemoRow = { id: string; title: string; detail: string; date: string; status: string; gender?: "Mulher" | "Homem"; unitId?: string };
-export type Section = "painel" | "membros" | "estrutura" | "processos" | "actividades" | "quotas" | "documentos" | "comunicacao" | "relatorios" | "administracao";
+export type Section = "painel" | "membros" | "estrutura" | "processos" | "actividades" | "quotas" | "documentos" | "comunicacao" | "relatorios" | "administracao" | "merito";
 export const organisationLevels = ["Província","Distrito","Zona","Localidade","Círculo","Célula"] as const;
 export type OrganisationLevel = typeof organisationLevels[number];
 export type DemoUnit = {id:string;name:string;level:OrganisationLevel;parentId:string|null};
@@ -37,6 +37,7 @@ export const sections: Record<Exclude<Section, "painel">, { title: string; descr
     {id:"A-01",title:"Reunião de demonstração",detail:"Reunião interna",date:"18/12/2026",status:"Agendado"},
     {id:"A-02",title:"Sessão de teste",detail:"Formação interna",date:"10/12/2026",status:"Concluído"}
   ]},
+  merito:{title:"Reconhecimento e Mérito",description:"Reconhecimento voluntário de contributos comunitários, em demonstração independente.",columns:["Contributo","Categoria","Data","Situação"],rows:[]},
   quotas:{title:"Quotas e finanças",description:"Registos financeiros simulados, sem transacções reais.",columns:["Registo","Período","Montante","Estado"],rows:[
     {id:"Q-01",title:"Quota de teste 01",detail:"Dezembro 2026",date:"100 MT",status:"Pago"},
     {id:"Q-02",title:"Quota de teste 02",detail:"Dezembro 2026",date:"100 MT",status:"Em atraso"}

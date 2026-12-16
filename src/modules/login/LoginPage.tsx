@@ -15,27 +15,27 @@ export function LoginPage({ onDemo }: { onDemo: () => void }) {
     <main className="sg-login">
       <div className="sg-login-card">
         <section className="sg-login-hero" aria-labelledby="sg-welcome">
-          <h1 id="sg-welcome">Bem-vindo</h1>
-          <p>Sistema de Gestão da Organização<br className="hidden sm:inline"/> da Juventude Moçambicana (SG-OJM)</p>
-          <div className="sg-login-rule" aria-hidden="true"/>
-          <div className="sg-login-motto">Juventude Organizada,<br/> Moçambique Mais Forte!</div>
+          <h1 id="sg-welcome" className="sr-only">Bem-vindo</h1>
+          <p className="sr-only">Sistema de Gestão da Organização<br className="hidden sm:inline"/> da Juventude Moçambicana (SG-OJM)</p>
+          
+          <div className="sr-only">Juventude Organizada,<br/> Moçambique Mais Forte!</div>
         </section>
         <section className="sg-login-form-side" aria-label="Iniciar sessão">
           <form className="sg-login-form" onSubmit={submit}>
-            <img className="sg-login-logo" src="/branding/ojm-emblem.svg" alt="Emblema da Organização da Juventude Moçambicana" width="280" height="307"/>
+            <img className="sg-login-logo" src="/branding/OJM_Emblem.svg.webp" alt="Emblema da Organização da Juventude Moçambicana" width="1184" height="1300"/>
             <label className="sg-login-field">
               <UserRound className="sg-login-icon" aria-hidden="true" fill="currentColor"/>
               <span className="sr-only">Utilizador</span>
-              <input name="username" placeholder="Utilizador" autoComplete="off" required/>
+              <input placeholder="Utilizador" autoComplete="off" required/>
             </label>
             <label className="sg-login-field">
               <LockKeyhole className="sg-login-icon" aria-hidden="true"/>
               <span className="sr-only">Palavra-passe</span>
-              <input name="password" placeholder="Palavra-passe" type={showPassword?"text":"password"} autoComplete="off" required/>
+              <input placeholder="Palavra-passe" type={showPassword?"text":"password"} autoComplete="off" required/>
               <button type="button" className="sg-login-eye" aria-label={showPassword?"Ocultar palavra-passe":"Mostrar palavra-passe"} aria-pressed={showPassword} onClick={()=>setShowPassword(v=>!v)}>{showPassword?<Eye size={25}/>:<EyeOff size={25}/>}</button>
             </label>
             <div className="sg-login-options">
-              <label><input type="checkbox" name="remember"/> Lembrar-me</label>
+              <label><input type="checkbox"/> Lembrar-me</label>
               <button className="sg-login-link" type="button" onClick={()=>setNotice("A recuperação da palavra-passe será disponibilizada quando a autenticação segura estiver configurada.")}>Esqueceu a palavra-passe?</button>
             </div>
             <button className="sg-login-submit" type="submit"><LogIn size={30}/> Entrar</button>

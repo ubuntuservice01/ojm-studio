@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SG-OJM" },
       { name: "description", content: "Sistema de gestão — demonstração" },
-      { name: "author", content: "Ubuntu Link, Lda" },
+      { name: "author", content: "Ubuntu Service, Limitada" },
       { property: "og:title", content: "SG-OJM" },
       { property: "og:description", content: "Sistema de gestão — demonstração" },
       { property: "og:type", content: "website" },

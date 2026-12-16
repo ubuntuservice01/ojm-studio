@@ -4,21 +4,23 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: clamp(12px, 2.5vw, 42px);
+  padding: clamp(16px, 5svh, 60px) 16px;
   background: #fafafa;
   font-family: Arial, Helvetica, sans-serif;
   color: #102238;
 }
 .sg-login-card {
-  width: min(1570px, 100%);
+  width: min(82vw, 1560px, calc(90svh * 1.85));
+  container-type: inline-size;
   display: grid;
   grid-template-columns: 58% 42%;
-  min-height: min(850px, calc(100svh - 64px));
+  min-height: 0;
+  aspect-ratio: 1570 / 849;
   border: 1px solid #e5e7eb;
-  border-radius: clamp(22px, 2.6vw, 42px);
+  border-radius: clamp(20px, 2vw, 34px);
   overflow: hidden;
   background: white;
-  box-shadow: 0 10px 26px #182a4933;
+  box-shadow: 0 8px 25px #182a491f, 0 2px 5px #182a490c;
 }
 .sg-login-hero {
   position: relative;
@@ -40,7 +42,7 @@
   justify-content: center;
   min-width: 0;
   background: white;
-  padding: clamp(18px, 2.5vw, 40px) 7.8% clamp(22px, 2.5vw, 42px) 7.8%;
+  padding: clamp(18px, 2.3cqw, 38px) 8.4%;
 }
 .sg-login-form {
   position: relative;
@@ -48,12 +50,12 @@
   max-width: 550px;
   display: flex;
   flex-direction: column;
-  gap: clamp(11px, 1.05vw, 18px);
+  gap: clamp(9px, 1.08cqw, 17px);
 }
 .sg-login-logo {
   display: block;
   align-self: center;
-  width: clamp(115px, 13.3vw, 216px);
+  width: clamp(105px, 13.7cqw, 216px);
   height: auto;
   max-height: 240px;
   object-fit: contain;
@@ -62,40 +64,58 @@
 .sg-login-field {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2.2vw, 40px);
-  border: 1.5px solid #dedfe2;
+  gap: clamp(12px, 2.15cqw, 34px);
+  border: 1px solid #dce0e4;
   border-radius: clamp(10px, 1vw, 17px);
-  background: #fafafa;
-  min-height: clamp(48px, 4.15vw, 69px);
-  padding: 0 clamp(13px, 1.6vw, 26px);
+  background: #f8f9fa;
+  min-height: clamp(44px, 4.23cqw, 66px);
+  padding: 0 clamp(12px, 1.6cqw, 25px);
   color: #102238;
 }
-.sg-login-field:focus-within {outline: 2px solid #1168d4; outline-offset: 2px;}
-.sg-login-field input {border: 0; outline: none; background: transparent; width: 100%; min-width: 0; font-size: clamp(15px, 1.4vw, 23px); color: #102238;}
+.sg-login-field:focus-within {border-color: #4b87ce; box-shadow: 0 0 0 2px #1168d418;}
+.sg-login-field input {border: 0; outline: none; background: transparent; width: 100%; min-width: 0; font-size: clamp(15px, 1.45cqw, 22px); color: #102238;}
 .sg-login-field input::placeholder {color: #697080; opacity: 1;}
-.sg-login-icon {width: clamp(20px, 1.85vw, 30px); height: clamp(20px, 1.85vw, 30px); flex-shrink: 0;}
+.sg-login-icon {width: clamp(19px, 1.75cqw, 27px); height: clamp(19px, 1.75cqw, 27px); flex-shrink: 0;}
 .sg-login-eye {display:grid;place-items:center;color:#60656e;padding:6px;margin-left:auto;margin-right:-7px;cursor:pointer;}
-.sg-login-options {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:clamp(13px,1.22vw,20px);font-weight:500;padding:5px 0 8px;}
+.sg-login-options {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:clamp(12px,1.24cqw,19px);font-weight:500;padding:3px 0 6px;}
 .sg-login-options label {display:flex;align-items:center;gap:10px;}
-.sg-login-options input {appearance:auto;accent-color:#cc0000;width:clamp(18px,1.4vw,23px);height:clamp(18px,1.4vw,23px);}
+.sg-login-options input {appearance:auto;accent-color:#cc0000;width:clamp(17px,1.35cqw,21px);height:clamp(18px,1.4vw,23px);}
 .sg-login-link {color:#0063cc;font-weight:600;cursor:pointer;text-align:left;}
 .sg-login-link:hover {text-decoration:underline;}
-.sg-login-submit,.sg-login-dev {width:100%;display:flex;justify-content:center;align-items:center;gap:14px;border-radius:clamp(10px,1vw,17px);min-height:clamp(48px,4vw,67px);font-size:clamp(17px,1.6vw,26px);font-weight:700;cursor:pointer;transition:background .2s;}
+.sg-login-submit,.sg-login-dev {width:100%;display:flex;justify-content:center;align-items:center;gap:14px;border-radius:clamp(10px,1vw,17px);min-height:clamp(44px,4.2cqw,66px);font-size:clamp(16px,1.6cqw,25px);font-weight:700;cursor:pointer;transition:background .2s;}
 .sg-login-submit {background:#d0000b;color:#fff;border:1px solid #d0000b;}
 .sg-login-submit:hover {background:#ab0008;}
-.sg-login-dev {background:white;border:1.5px solid #c9ced4;color:#102238;min-height:clamp(56px,4.7vw,78px);}
+.sg-login-dev {background:white;border:1px solid #c9ced4;color:#102238;min-height:clamp(52px,4.8cqw,75px);}
 .sg-login-dev:hover {background:#f4f8ff;border-color:#0069db;}
-.sg-login-dev span {display:block;text-align:left;line-height:1.2;font-size:clamp(15px,1.35vw,22px);}
-.sg-login-dev small {display:block;color:#59616d;font-size:clamp(12px,1.1vw,17px);font-weight:400;}
-.sg-login-or {display:flex;align-items:center;gap:18px;font-size:clamp(13px,1vw,17px);font-weight:600;margin:6px 0 0;}
+.sg-login-dev span {display:block;text-align:left;line-height:1.2;font-size:clamp(14px,1.4cqw,22px);}
+.sg-login-dev small {display:block;color:#59616d;font-size:clamp(11px,1.1cqw,17px);font-weight:400;}
+.sg-login-or {display:flex;align-items:center;gap:18px;font-size:clamp(12px,1.02cqw,16px);font-weight:600;margin:3px 0 0;}
 .sg-login-or:before,.sg-login-or:after {content:"";flex:1;height:1px;background:#d6d7da;}
-.sg-login-footer {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:clamp(10px,1vw,16px);margin-top:clamp(9px,1.2vw,20px);text-align:center;color:#102238;}
-.sg-login-company {color:#086421;font-weight:600;text-decoration:underline;text-decoration-color:#d0000c;text-underline-offset:7px;text-decoration-thickness:2px;}
+.sg-login-footer {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:clamp(11px,1.02cqw,16px);margin-top:clamp(8px,1.1cqw,18px);text-align:center;color:#102238;}
+.sg-login-company {color:#086421;font-weight:600;text-decoration:none;}
 .sg-login-note {font-size:13px;line-height:1.5;padding:12px;background:#fff5e6;border:1px solid #ffd69e;border-radius:10px;color:#74430a;}
 .sg-login button:focus-visible,.sg-login a:focus-visible {outline:2px solid #1168d4;outline-offset:3px;}
+/* Restore the upper green/yellow/red ribbon continuing across the original
+   boundary; clip the reference to its decorative corner, never the form. */
+@media(min-width:901px) {
+  .sg-login-form-side:before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:41%;
+    height:22%;
+    background:url("/branding/Login%20SG-OJM%20Mo%C3%A7ambique%20Juvenil.png") no-repeat;
+    background-size:659.2% 496.257%;
+    background-position:68.0987% 4.1835%;
+    clip-path:polygon(0 0,100% 0,0 100%);
+    pointer-events:none;
+  }
+  .sg-login-form {z-index:1;}
+}
 @media(max-width:900px) {
-  .sg-login {padding:12px;}
-  .sg-login-card {grid-template-columns:1fr;max-width:550px;min-height:0;}
+  .sg-login {padding:12px;align-items:start;}
+  .sg-login-card {width:100%;grid-template-columns:1fr;max-width:550px;min-height:0;aspect-ratio:auto;}
   .sg-login-hero {aspect-ratio:910 / 849;}
   .sg-login-form-side {padding:24px 22px 30px;}
   .sg-login-logo {width:120px;}

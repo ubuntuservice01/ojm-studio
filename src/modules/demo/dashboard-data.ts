@@ -8,13 +8,13 @@ export function parseDemoDate(value: string): number {
 }
 const DAY = 86400000;
 const END = Date.parse(DEMO_DATE);
-export function getDashboardData(period: Period) {
+export function getDashboardData(period: Period, memberRows:DemoRow[]=sections.membros.rows) {
   const start = END - (period - 1) * DAY;
   const inside = (r: DemoRow) => {
     const date = parseDemoDate(r.date);
     return date >= start && date <= END;
   };
-  const members = sections.membros.rows.filter(inside);
+  const members = memberRows.filter(inside);
   const processes = sections.processos.rows.filter(inside);
   const documents = sections.documentos.rows.filter(inside);
   const completed = sections.actividades.rows.filter(r => inside(r) && r.status === "Concluído");

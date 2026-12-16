@@ -1,11 +1,10 @@
-import { demoUnits, organisationLevels, sections } from "./demo-data";
+import { demoUnits, organisationLevels, sections, type DemoRow, type DemoUnit } from "./demo-data";
 
-export function getOrganisationSummary() {
-  const members = sections.membros.rows;
+export function getOrganisationSummary(members:DemoRow[]=sections.membros.rows,units:DemoUnit[]=demoUnits) {
   const women = members.filter(m=>m.gender==="Mulher").length;
   const men = members.filter(m=>m.gender==="Homem").length;
   const active = members.filter(m=>m.status==="Activo").length;
-  const levels = organisationLevels.map(level=>({level,count:demoUnits.filter(u=>u.level===level).length}));
+  const levels = organisationLevels.map(level=>({level,count:units.filter(u=>u.level===level).length}));
   const paid = sections.quotas.rows.filter(r=>r.status==="Pago");
   const overdue = sections.quotas.rows.filter(r=>r.status==="Em atraso");
   const sum = (rows:typeof sections.quotas.rows)=>rows.reduce((total,r)=>total+(Number.parseFloat(r.date.replace(/[^0-9.]/g,""))||0),0);

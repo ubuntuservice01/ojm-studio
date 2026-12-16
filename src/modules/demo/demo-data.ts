@@ -51,7 +51,7 @@ export const sections: Record<Exclude<Section, "painel">, { title: string; descr
     {id:"R-02",title:"Resumo financeiro",detail:"Quotas",date:"Dezembro 2026",status:"Exemplo"},
     {id:"R-03",title:"Resumo de actividades",detail:"Actividades",date:"Dezembro 2026",status:"Exemplo"}
   ]},
-  administracao:{title:"Administração",description:"Perfis previstos no PRD; não existem contas nem permissões reais nesta demonstração.",columns:["Perfil","Âmbito","Acesso previsto","Estado"],rows:[
+  administracao:{title:"Administração",description:"Perfil distrital definido na entrada da demonstração; não existem contas nem permissões reais.",columns:["Perfil","Âmbito","Acesso previsto","Estado"],rows:[
     {id:"T-01",title:"Administrador",detail:"Direcção distrital",date:"Administração",status:"Exemplo"},
     {id:"T-02",title:"Secretariado",detail:"Operacional",date:"Gestão de registos",status:"Exemplo"},
     {id:"T-03",title:"Tesoureiro",detail:"Financeiro",date:"Quotas e finanças",status:"Exemplo"},

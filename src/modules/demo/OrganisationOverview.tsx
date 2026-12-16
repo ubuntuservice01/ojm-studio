@@ -3,10 +3,11 @@ import { CardContent, CardHeader, CardTitle, CardDescription } from "@/component
 import { Button } from "@/components/ui/button";
 import { DashboardCard } from "./DashboardCard";
 import { getOrganisationSummary } from "./organisation-summary";
-import type { Section } from "./demo-data";
+import type { Section, DemoRow, DemoUnit } from "./demo-data";
+import { districtLevels, districtLabels, type DistrictLevel } from "./district-scope";
 
-export function OrganisationOverview({onNavigate}:{onNavigate:(section:Section)=>void}) {
-  const d=getOrganisationSummary();
+export function OrganisationOverview({onNavigate,onOpenLevel,members,units}:{onNavigate:(section:Section)=>void;onOpenLevel:(level:DistrictLevel)=>void;members:DemoRow[];units:DemoUnit[]}) {
+  const d=getOrganisationSummary(members,units);
   const nf=new Intl.NumberFormat("pt-MZ");
   const percent=(n:number)=>d.total?Math.round(n/d.total*100):0;
   const cards=[
@@ -36,11 +37,11 @@ export function OrganisationOverview({onNavigate}:{onNavigate:(section:Section)=
     </DashboardCard>
     <DashboardCard className="col-span-12">
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b px-4 py-4 sm:px-6">
-        <div><CardTitle className="flex items-center gap-2 text-base"><Network size={18}/> Estrutura organizativa</CardTitle><CardDescription className="mt-1">Seis níveis hierárquicos · unidades fictícias</CardDescription></div>
+        <div><CardTitle className="flex items-center gap-2 text-base"><Network size={18}/> Estrutura organizativa</CardTitle><CardDescription className="mt-1">Unidades subordinadas ao distrito do perfil · clique para abrir</CardDescription></div>
         <Button variant="outline" size="sm" onClick={()=>onNavigate("estrutura")}>Ver estrutura <ArrowUpRight size={14}/></Button>
       </CardHeader>
-      <CardContent className="p-0"><div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3 xl:grid-cols-6">
-        {d.levels.map((item,i)=><div key={item.level} className="relative min-w-0 bg-background p-4"><div className="flex items-center justify-between text-xs text-muted-foreground"><span>Nível {i+1}</span>{i<5&&<ChevronRight size={14}/>}</div><div className="mt-2 text-2xl font-semibold tabular-nums">{item.count}</div><div className="mt-1 text-sm font-medium">{item.level}</div></div>)}
+      <CardContent className="p-0"><div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-2 xl:grid-cols-4">
+        {districtLevels.map(l=><button key={l} onClick={()=>onOpenLevel(l)} className="min-w-0 bg-background p-4 text-left hover:bg-muted/60"><div className="flex items-center justify-between text-xs text-muted-foreground"><span>Ver unidades</span><ChevronRight size={15}/></div><div className="mt-2 text-2xl font-semibold tabular-nums">{units.filter(u=>u.level===l).length}</div><div className="mt-1 text-sm font-medium">{districtLabels[l]}</div></button>)}
       </div></CardContent>
     </DashboardCard>
     <DashboardCard className="col-span-12">

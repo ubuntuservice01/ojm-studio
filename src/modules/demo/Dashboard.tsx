@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { DashboardCard } from "./DashboardCard";
+import { OrganisationOverview } from "./OrganisationOverview";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowUpRight, ArrowRight, Download, CalendarDays, ClipboardList, FileText, Users, Clock3, CircleCheck, ChartNoAxesCombined, type LucideIcon } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -70,6 +71,7 @@ export function Dashboard({onNavigate}:{onNavigate:(section:Section)=>void}) {
         </CardContent>
       </DashboardCard>
 
+      <OrganisationOverview onNavigate={onNavigate}/>
       <DashboardCard className={cardClass+" col-span-12 lg:col-span-7"}>
         <CardHeader className="gap-3 pb-2"><div className="flex items-start justify-between"><div><CardTitle className="flex items-center gap-2 text-base"><ChartNoAxesCombined size={18} className="text-emerald-700"/> Evolução dos registos</CardTitle><CardDescription className="mt-1">Movimento diário por módulo</CardDescription></div></div><div className="flex flex-wrap gap-2" role="group" aria-label="Séries do gráfico">{lines.map(line=><button key={line.key} onClick={()=>toggle(line.key)} aria-pressed={visible.includes(line.key)} className={"flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium "+(visible.includes(line.key)?"border-slate-200 bg-white text-slate-700":"border-transparent bg-slate-100 text-slate-500 line-through")}><span className="size-2 rounded-full" style={{backgroundColor:line.color}}/>{line.label}</button>)}</div></CardHeader>
         <CardContent className="px-3 sm:px-5"><div className="h-[285px] w-full min-w-0" role="img" aria-label="Gráfico de evolução diária; os totais estão nos cartões acima"><ResponsiveContainer width="100%" height="100%" minWidth={0}><AreaChart data={data.series} margin={{top:10,right:12,left:-24,bottom:0}}><defs>{lines.map(line=><linearGradient key={line.key} id={gradientId+line.key} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={line.color} stopOpacity={0.23}/><stop offset="100%" stopColor={line.color} stopOpacity={0.015}/></linearGradient>)}</defs><CartesianGrid strokeDasharray="4 5" vertical={false} stroke="#e2e8f0"/><XAxis dataKey="day" tick={axis} axisLine={false} tickLine={false} minTickGap={20}/><YAxis allowDecimals={false} tick={axis} axisLine={false} tickLine={false}/><Tooltip contentStyle={tip} labelFormatter={label=>"Dia "+label}/>{lines.filter(line=>visible.includes(line.key)).map(line=><Area key={line.key} type="monotone" dataKey={line.key} name={line.label} stroke={line.color} fill={"url(#"+gradientId+line.key+")"} strokeWidth={2.5} activeDot={{r:4}} isAnimationActive={false}/>)}</AreaChart></ResponsiveContainer></div></CardContent>

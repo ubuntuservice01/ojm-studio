@@ -1,21 +1,33 @@
 // Synthetic, non-identifying examples only. Never insert production data here.
-export type DemoRow = { id: string; title: string; detail: string; date: string; status: string };
+export type DemoRow = { id: string; title: string; detail: string; date: string; status: string; gender?: "Mulher" | "Homem"; unitId?: string };
 export type Section = "painel" | "membros" | "estrutura" | "processos" | "actividades" | "quotas" | "documentos" | "comunicacao" | "relatorios" | "administracao";
+export const organisationLevels = ["Província","Distrito","Zona","Localidade","Círculo","Célula"] as const;
+export type OrganisationLevel = typeof organisationLevels[number];
+export type DemoUnit = {id:string;name:string;level:OrganisationLevel;parentId:string|null};
+export const demoUnits: DemoUnit[] = [
+  {id:"PRO-01",name:"Província de demonstração",level:"Província",parentId:null},
+  {id:"DIS-01",name:"Distrito de demonstração",level:"Distrito",parentId:"PRO-01"},
+  {id:"ZON-01",name:"Zona fictícia A",level:"Zona",parentId:"DIS-01"},
+  {id:"ZON-02",name:"Zona fictícia B",level:"Zona",parentId:"DIS-01"},
+  {id:"LOC-01",name:"Localidade fictícia A",level:"Localidade",parentId:"ZON-01"},
+  {id:"LOC-02",name:"Localidade fictícia B",level:"Localidade",parentId:"ZON-02"},
+  {id:"CIR-01",name:"Círculo fictício A",level:"Círculo",parentId:"LOC-01"},
+  {id:"CIR-02",name:"Círculo fictício B",level:"Círculo",parentId:"LOC-01"},
+  {id:"CIR-03",name:"Círculo fictício C",level:"Círculo",parentId:"LOC-02"},
+  {id:"CEL-01",name:"Célula fictícia A",level:"Célula",parentId:"CIR-01"},
+  {id:"CEL-02",name:"Célula fictícia B",level:"Célula",parentId:"CIR-02"},
+  {id:"CEL-03",name:"Célula fictícia C",level:"Célula",parentId:"CIR-03"},
+];
 export const sections: Record<Exclude<Section, "painel">, { title: string; description: string; columns: [string,string,string,string]; rows: DemoRow[] }> = {
   membros: {title:"Membros",description:"Exemplos de fichas de cadastro, sem nomes ou documentos reais.",columns:["Identificador","Unidade","Data de registo","Estado"],rows:[
-    {id:"M-001",title:"Membro de teste 01",detail:"Base fictícia A",date:"02/12/2026",status:"Activo"},
-    {id:"M-002",title:"Membro de teste 02",detail:"Base fictícia B",date:"04/12/2026",status:"Activo"},
-    {id:"M-003",title:"Membro de teste 03",detail:"Base fictícia C",date:"06/12/2026",status:"Inactivo"},
-    {id:"M-004",title:"Membro de teste 04",detail:"Base fictícia A",date:"09/12/2026",status:"Activo"},
-    {id:"M-005",title:"Membro de teste 05",detail:"Base fictícia B",date:"12/12/2026",status:"Transferido"},
-    {id:"M-006",title:"Membro de teste 06",detail:"Base fictícia C",date:"14/12/2026",status:"Activo"},
+    {id:"M-001",title:"Membro de teste 01",detail:"Célula fictícia A",gender:"Mulher",unitId:"CEL-01",date:"02/12/2026",status:"Activo"},
+    {id:"M-002",title:"Membro de teste 02",detail:"Célula fictícia B",gender:"Homem",unitId:"CEL-02",date:"04/12/2026",status:"Activo"},
+    {id:"M-003",title:"Membro de teste 03",detail:"Célula fictícia C",gender:"Mulher",unitId:"CEL-03",date:"06/12/2026",status:"Inactivo"},
+    {id:"M-004",title:"Membro de teste 04",detail:"Célula fictícia A",gender:"Homem",unitId:"CEL-01",date:"09/12/2026",status:"Activo"},
+    {id:"M-005",title:"Membro de teste 05",detail:"Célula fictícia B",gender:"Mulher",unitId:"CEL-02",date:"12/12/2026",status:"Transferido"},
+    {id:"M-006",title:"Membro de teste 06",detail:"Célula fictícia C",gender:"Homem",unitId:"CEL-03",date:"14/12/2026",status:"Activo"},
   ]},
-  estrutura:{title:"Estrutura organizativa",description:"Representação de unidades e níveis organizativos.",columns:["Unidade","Nível","Unidade superior","Estado"],rows:[
-    {id:"U-01",title:"Distrito de demonstração",detail:"Distrito",date:"—",status:"Activo"},
-    {id:"U-02",title:"Posto fictício 01",detail:"Posto administrativo",date:"Distrito de demonstração",status:"Activo"},
-    {id:"U-03",title:"Bairro fictício 01",detail:"Bairro",date:"Posto fictício 01",status:"Activo"},
-    ...["A","B","C"].map((letter,i)=>({id:"U-0"+(i+4),title:"Base fictícia "+letter,detail:"Base",date:"Bairro fictício 01",status:"Activo"}))
-  ]},
+  estrutura:{title:"Estrutura organizativa",description:"Hierarquia: Província → Distrito → Zona → Localidade → Círculo → Célula. Unidades exclusivamente fictícias.",columns:["Unidade","Nível","Unidade superior","Estado"],rows:demoUnits.map(u=>({id:u.id,title:u.name,detail:u.level,date:demoUnits.find(p=>p.id===u.parentId)?.name??"—",status:"Activo"}))},
   processos:{title:"Processos internos",description:"Exemplos de estados e tramitação de processos administrativos.",columns:["Processo","Tipo","Data","Estado"],rows:[
     {id:"P-001",title:"Processo de teste 01",detail:"Admissão",date:"03/12/2026",status:"Em análise"},
     {id:"P-002",title:"Processo de teste 02",detail:"Transferência",date:"08/12/2026",status:"Submetido"},
@@ -43,7 +55,7 @@ export const sections: Record<Exclude<Section, "painel">, { title: string; descr
     {id:"T-01",title:"Administrador",detail:"Direcção distrital",date:"Administração",status:"Exemplo"},
     {id:"T-02",title:"Secretariado",detail:"Operacional",date:"Gestão de registos",status:"Exemplo"},
     {id:"T-03",title:"Tesoureiro",detail:"Financeiro",date:"Quotas e finanças",status:"Exemplo"},
-    {id:"T-04",title:"Chefe de base",detail:"Unidade própria",date:"Cadastro local",status:"Exemplo"},
+    {id:"T-04",title:"Chefe de célula",detail:"Unidade própria",date:"Cadastro local",status:"Exemplo"},
     {id:"T-05",title:"Consulta",detail:"Relatórios",date:"Leitura",status:"Exemplo"}
   ]}
 };

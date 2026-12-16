@@ -19,7 +19,7 @@ export function OrganisationOverview({onNavigate,onOpenLevel,members,units}:{onN
   return <>
     <DashboardCard className="col-span-12">
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b px-4 py-4 sm:px-6">
-        <div><CardTitle className="text-base">Composição do cadastro</CardTitle><CardDescription className="mt-1">Totais gerais de demonstração · independentes do filtro temporal</CardDescription></div>
+        <div><CardTitle className="text-base">Composição do registo</CardTitle><CardDescription className="mt-1">Totais gerais de demonstração · independentes do filtro temporal</CardDescription></div>
         <Button variant="outline" size="sm" onClick={()=>onNavigate("membros")}>Membros <ArrowUpRight size={14}/></Button>
       </CardHeader>
       <CardContent className="p-0">

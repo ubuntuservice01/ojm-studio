@@ -10,11 +10,11 @@ export function MemberFilterToolbar({query,onQuery,filters,onFilters,areas,colum
  const [opened,setOpened]=useState<string|null>(null);
  const [expanded,setExpanded]=useState(true);
  const facets:{key:keyof FacetFilters;label:string;options:Option[]}[]=[
- {key:"education",label:"Nível académico",options:options(educationOptions)},
- {key:"skills",label:"Habilidades",options:options(skillOptions)},
+ {key:"education",label:"Habilitações literárias",options:options(educationOptions)},
+ {key:"skills",label:"Competências",options:options(skillOptions)},
  {key:"ages",label:"Idade",options:ageRanges},
  {key:"gender",label:"Sexo",options:options(["Mulher","Homem"])},
- {key:"status",label:"Estado",options:options(["Activo","Inactivo","Transferido","Falecido"])},
+ {key:"status",label:"Situação",options:options(["Activo","Inactivo","Transferido","Falecido"])},
  {key:"area",label:"Área geográfica",options:areas}
  ];
  const toggle=(key:keyof FacetFilters,value:string)=>onFilters({...filters,[key]:filters[key].includes(value)?filters[key].filter(v=>v!==value):[...filters[key],value]});
@@ -24,7 +24,7 @@ export function MemberFilterToolbar({query,onQuery,filters,onFilters,areas,colum
    <div className="relative min-w-[180px] flex-1 sm:max-w-sm"><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"/><Input value={query} onChange={e=>onQuery(e.target.value)} placeholder="Pesquisar registos de teste..." aria-label="Pesquisar registos de teste" className="pl-9 pr-9"/>{query&&<button type="button" aria-label="Limpar pesquisa" onClick={()=>onQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2"><X size={14}/></button>}</div>
    <Button variant="outline" size="sm" aria-expanded={expanded} onClick={()=>{setExpanded(v=>!v);setOpened(null);}}><SlidersHorizontal size={15}/> Filtros {count>0&&<span className="rounded bg-muted px-1.5">{count}</span>}</Button>
    <div className="relative ml-auto"><Button variant="outline" size="sm" onClick={()=>setOpened(v=>v==="columns"?null:"columns")} aria-expanded={opened==="columns"}><Columns3 size={15}/> Colunas</Button>
-    {opened==="columns"&&<div className="absolute right-0 z-30 mt-2 w-48 rounded-md border bg-popover p-2 text-popover-foreground shadow-lg">{["Sexo","Idade","Nível académico","Habilidades","Área geográfica","Estado"].map(c=><label key={c} className="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-sm hover:bg-muted"><input type="checkbox" checked={columns.includes(c)} onChange={()=>onColumns(columns.includes(c)?columns.filter(x=>x!==c):[...columns,c])}/>{c}</label>)}<Button size="sm" variant="ghost" onClick={()=>setOpened(null)} className="w-full">Fechar</Button></div>}
+    {opened==="columns"&&<div className="absolute right-0 z-30 mt-2 w-48 rounded-md border bg-popover p-2 text-popover-foreground shadow-lg">{["Sexo","Idade","Habilitações literárias","Competências","Área geográfica","Situação"].map(c=><label key={c} className="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-sm hover:bg-muted"><input type="checkbox" checked={columns.includes(c)} onChange={()=>onColumns(columns.includes(c)?columns.filter(x=>x!==c):[...columns,c])}/>{c}</label>)}<Button size="sm" variant="ghost" onClick={()=>setOpened(null)} className="w-full">Fechar</Button></div>}
    </div>
   </div>
   {expanded&&<div className="flex flex-wrap gap-2">{facets.map(f=><div key={f.key} className="relative">

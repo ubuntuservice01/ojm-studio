@@ -1,0 +1,42 @@
+import { useEffect, useRef, useState } from "react";
+import { Search, ArrowRight, type LucideIcon } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import type { Section } from "./demo-data";
+
+type NavigationItem={key:Section;label:string;icon:LucideIcon};
+const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").trim();
+const aliases:Partial<Record<Section,string>>={painel:"painel dashboard início",merito:"bom jovem estrelas certificado",quotas:"finanças pagamentos",estrutura:"zonas localidades círculos células",administracao:"configurações",documentos:"actas ficheiros"};
+export function GlobalSearch({items,onNavigate}:{items:NavigationItem[];onNavigate:(section:Section)=>void}){
+ const [open,setOpen]=useState(false);
+ const [query,setQuery]=useState("");
+ const [selected,setSelected]=useState(0);
+ const input=useRef<HTMLInputElement>(null);
+ const list=useRef<HTMLDivElement>(null);
+ const words=normalize(query).split(/\s+/).filter(Boolean);
+ const results=items.filter(item=>words.every(word=>normalize(item.label+" "+(aliases[item.key]??"")).includes(word)));
+ const changeOpen=(value:boolean)=>{setOpen(value);setQuery("");setSelected(0);};
+ const choose=(key:Section)=>{changeOpen(false);onNavigate(key);};
+ useEffect(()=>{
+  const handler=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setOpen(v=>!v);setQuery("");setSelected(0);}};
+  window.addEventListener("keydown",handler);
+  return ()=>window.removeEventListener("keydown",handler);
+ },[]);
+ useEffect(()=>{list.current?.querySelector('[data-selected="true"]')?.scrollIntoView({block:"nearest"});},[selected]);
+ return <Dialog open={open} onOpenChange={changeOpen}>
+  <DialogTrigger asChild>
+   <button type="button" aria-label="Pesquisar no sistema" className="flex h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-left text-sm text-slate-500 transition hover:border-slate-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+    <Search size={17} className="shrink-0"/><span className="flex-1 truncate">Pesquisar no sistema...</span><kbd className="hidden shrink-0 rounded border bg-white px-1.5 py-0.5 font-sans text-[11px] text-slate-500 md:inline">Ctrl K</kbd>
+   </button>
+  </DialogTrigger>
+  <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-xl p-0" onOpenAutoFocus={e=>{e.preventDefault();input.current?.focus();}}>
+   <div className="space-y-1 px-5 pt-5 pr-12"><DialogTitle>Pesquisa global</DialogTitle><DialogDescription>Encontre e abra um módulo do sistema.</DialogDescription></div>
+   <div className="relative mx-5"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18}/><Input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setSelected(0);}} placeholder="Pesquisar módulos..." aria-label="Pesquisar módulos" className="h-11 pl-10" onKeyDown={e=>{if(e.key==="ArrowDown"){e.preventDefault();setSelected(v=>Math.min(v+1,Math.max(0,results.length-1)));}else if(e.key==="ArrowUp"){e.preventDefault();setSelected(v=>Math.max(0,v-1));}else if(e.key==="Enter"&&results[selected]){e.preventDefault();choose(results[selected].key);}}}/></div>
+   <div ref={list} className="max-h-[min(48dvh,360px)] overflow-y-auto px-3 pb-2" aria-label="Resultados da pesquisa">
+    <p className="px-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{query.trim()?"Resultados":"Acesso rápido"}</p>
+    {results.length===0?<p className="px-3 py-8 text-center text-sm text-muted-foreground">Nenhum módulo encontrado.</p>:results.map(({key,label,icon:Icon},i)=><button type="button" key={key} data-selected={i===selected} onMouseEnter={()=>setSelected(i)} onClick={()=>choose(key)} className={"flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring "+(i===selected?"bg-muted font-medium":"hover:bg-muted/50")}><Icon size={18} className="shrink-0 text-muted-foreground"/><span className="flex-1">{label}</span><ArrowRight size={15} className="text-muted-foreground"/></button>)}
+   </div>
+   <div className="border-t bg-muted/30 px-5 py-3 text-xs text-muted-foreground">↑ ↓ Navegar · Enter Abrir · Esc Fechar</div>
+  </DialogContent>
+ </Dialog>;
+}

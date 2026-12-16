@@ -1,0 +1,39 @@
+import { useState, useEffect } from "react";
+import { ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, ShieldCheck, X, type LucideIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { Section } from "./demo-data";
+
+export type NavigationItem={key:Section;label:string;icon:LucideIcon};
+export const menuGroups:{label:string;keys:Section[]}[]=[
+ {label:"Área de trabalho",keys:["painel","membros","estrutura"]},
+ {label:"Gestão operacional",keys:["processos","actividades","merito"]},
+ {label:"Recursos e comunicação",keys:["quotas","documentos","comunicacao"]},
+ {label:"Sistema",keys:["relatorios","administracao"]}
+];
+type Props={items:NavigationItem[];active:Section;district:string;mobile:boolean;collapsed:boolean;onClose:()=>void;onCollapse:()=>void;onNavigate:(key:Section)=>void};
+export function FloatingNavigation({items,active,district,mobile,collapsed,onClose,onCollapse,onNavigate}:Props){
+ const [closed,setClosed]=useState<string[]>([]);
+ useEffect(()=>{if(!mobile)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();};window.addEventListener("keydown",handler);return ()=>window.removeEventListener("keydown",handler);},[mobile,onClose]);
+ const compact=collapsed&&!mobile;
+ const toggle=(label:string)=>setClosed(prev=>prev.includes(label)?prev.filter(v=>v!==label):[...prev,label]);
+ return <>
+ {mobile&&<button type="button" aria-label="Fechar menu" onClick={onClose} className="fixed inset-0 z-30 bg-slate-950/40 backdrop-blur-[2px] lg:hidden"/>}
+ <aside id="sg-menu" aria-label="Navegação do sistema" className={"fixed bottom-3 left-3 top-3 z-40 flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-slate-800 shadow-lg shadow-slate-900/5 transition-[width,transform,visibility] duration-200 motion-reduce:transition-none lg:visible lg:translate-x-0 "+(mobile?"visible translate-x-0 w-[min(17rem,calc(100vw-1.5rem))]":"invisible -translate-x-[110%] w-[min(17rem,calc(100vw-1.5rem))]")+(collapsed?" lg:w-[4.75rem]":" lg:w-[16rem]")}>
+  <div className={"flex shrink-0 items-center gap-3 border-b border-slate-100 py-4 "+(compact?"justify-center px-2":"px-4")}>
+   <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white p-1 shadow-sm"><img src="/branding/OJM_Emblem.svg.webp" alt="OJM" className="max-h-full max-w-full object-contain"/></div>
+   {!compact&&<div className="min-w-0 flex-1"><p className="font-semibold tracking-tight">SG-OJM</p><p className="truncate text-[11px] text-slate-500" title={district}>{district}</p></div>}
+   <Button variant="ghost" size="icon" onClick={onClose} aria-label="Fechar menu" className="ml-auto size-8 shrink-0 lg:hidden"><X size={18}/></Button>
+  </div>
+  <nav aria-label="Menu principal" className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden px-2.5 py-4">
+   {menuGroups.map(group=>{const groupItems=group.keys.map(k=>items.find(item=>item.key===k)).filter((item):item is NavigationItem=>Boolean(item));const expanded=compact||!closed.includes(group.label)||group.keys.includes(active);return <div key={group.label} className="space-y-1">
+    {compact?<div className="mx-auto h-px w-7 bg-slate-200"/>:<button type="button" aria-expanded={expanded} onClick={()=>toggle(group.label)} disabled={group.keys.includes(active)} className="flex w-full items-center justify-between gap-1 rounded-md px-2 py-1 text-left text-[10px] font-semibold uppercase tracking-wide text-slate-500 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"><span>{group.label}</span><ChevronDown size={13} className={"shrink-0 transition-transform "+(expanded?"":"-rotate-90")}/></button>}
+    {expanded&&groupItems.map(({key,label,icon:Icon})=><button type="button" key={key} onClick={()=>onNavigate(key)} aria-label={label} title={compact?label:undefined} aria-current={active===key?"page":undefined} className={"group flex w-full items-center gap-2.5 rounded-lg text-left text-[13px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring "+(compact?"justify-center px-0 py-3":"px-2.5 py-2.5")+" "+(active===key?"bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-100":"text-slate-600 hover:bg-slate-100 hover:text-slate-900")}><Icon size={18} className="shrink-0"/>{!compact&&<><span className="min-w-0 flex-1 leading-snug">{label}</span>{active===key&&<ChevronRight size={14} className="shrink-0"/>}</>}</button>)}
+   </div>;})}
+  </nav>
+  <div className="shrink-0 border-t border-slate-100 p-2.5">
+   {!compact&&<div className="mb-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3"><div className="flex items-center gap-2 text-xs font-semibold text-slate-700"><ShieldCheck size={15} className="text-emerald-700"/> Ambiente de demonstração</div><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Sem dados pessoais reais.</p></div>}
+   <Button variant="ghost" className={"hidden w-full gap-2 text-slate-600 lg:flex "+(compact?"justify-center px-0":"justify-start")} aria-label={compact?"Expandir menu":"Recolher menu"} title={compact?"Expandir menu":"Recolher menu"} onClick={onCollapse}>{compact?<PanelLeftOpen size={19}/>:<><PanelLeftClose size={18}/> Recolher menu</>}</Button>
+  </div>
+ </aside>
+ </>;
+}

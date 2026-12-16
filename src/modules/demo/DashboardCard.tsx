@@ -10,7 +10,7 @@ export function DashboardCard({
 }: React.ComponentProps<typeof Card>) {
     return (
         <Card
-            className={cn("rounded-none border-0 bg-background shadow-none ring-0 h-full min-w-0", className)}
+            className={cn("rounded-xl border border-slate-200/80 bg-background shadow-sm shadow-slate-900/5 ring-0 h-full min-w-0", className)}
             {...props}
         />
     );

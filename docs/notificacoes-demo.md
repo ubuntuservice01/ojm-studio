@@ -1,0 +1,3 @@
+# Cabeçalho flutuante e notificações
+
+Cabeçalho sticky destacado, pesquisa global mais visível, sombras leves e sino de notificações com contador por ler, filtro e marcação de leitura. Reutiliza Radix/Shadcn. Avisos são exemplos fixos de aniversário com 15 dias de antecedência e limite etário não configurado; sem leitura de datas de nascimento, integração com membros, monitorização de pessoas ou alteração da situação. Não se presume qualquer limite etário oficial. Estado de leitura local e temporário. Sem envio de mensagens, tarefas de servidor ou persistência. Validar no navegador em ecrãs pequenos e grandes, incluindo teclado e navegação por scroll.

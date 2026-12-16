@@ -10,6 +10,7 @@ import { Dashboard } from "./Dashboard";
 import { MeritDemo } from "./MeritDemo";
 import { initialMerit } from "./merit-demo";
 import { GlobalSearch } from "./GlobalSearch";
+import { NotificationCenter } from "./NotificationCenter";
 import { InstitutionalSamples } from "./InstitutionalSamples";
 import { PhaseOnePreview } from "./PhaseOnePreview";
 import { ReportPreview, LocalAudit } from "./ReportPreview";
@@ -28,7 +29,7 @@ const navigation: {key:Section;label:string;icon:LucideIcon}[] = [
   {key:"relatorios",label:"Relatórios",icon:BarChart3},
   {key:"administracao",label:"Administração",icon:Settings}
 ];
-const panel = "rounded-lg border border-slate-200 bg-white shadow-none";
+const panel = "rounded-lg border border-slate-200 bg-white shadow-sm";
 const statusClass = (value:string) => ["Activo","Pago","Concluído"].includes(value) ? "bg-emerald-50 text-emerald-800" : ["Em análise","Em atraso","Submetido","Agendado"].includes(value) ? "bg-amber-50 text-amber-900" : "bg-slate-100 text-slate-700";
 
 export function DemoStudio({onExit}:{onExit?:()=>void}) {
@@ -56,17 +57,17 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
   return <div className="min-h-screen bg-background text-foreground">
     <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Saltar para o conteúdo</a>
     {mobile && <button aria-label="Fechar menu" className="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" onClick={()=>setMobile(false)}/>}
-    <aside id="sg-menu" className={"fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-border bg-sidebar text-sidebar-foreground transition-transform lg:translate-x-0 "+(mobile?"translate-x-0":"-translate-x-full")}>
+    <aside id="sg-menu" className={"fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-border bg-sidebar text-sidebar-foreground shadow-sm transition-transform lg:translate-x-0 "+(mobile?"translate-x-0":"-translate-x-full")}>
       <div className="flex items-center gap-3 px-6 py-7"><div className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-900 font-black text-white">SG</div><div><div className="text-lg font-bold tracking-tight">SG-OJM</div><div className="text-xs text-muted-foreground">{district?.name??"Distrito"}</div></div><button onClick={()=>setMobile(false)} aria-label="Fechar" className="ml-auto lg:hidden"><X size={20}/></button></div>
       <div className="px-5 pb-3 text-[11px] font-semibold tracking-widest text-muted-foreground uppercase">Área de trabalho</div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3" aria-label="Menu principal">{navigation.map(({key,label,icon:Icon})=><button key={key} onClick={()=>go(key)} aria-current={active===key?"page":undefined} className={"flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition "+(active===key?"bg-slate-200 text-slate-950":"text-slate-600 hover:bg-slate-100")}><Icon size={19}/>{label}{active===key&&<ChevronRight size={15} className="ml-auto"/>}</button>)}</nav>
       <div className="m-4 rounded-xl border border-border p-4 text-xs leading-relaxed text-muted-foreground"><div className="mb-2 flex items-center gap-2 font-semibold text-foreground"><ShieldCheck size={16}/> Ambiente de demonstração</div>Sem dados pessoais reais. Sem ligação à produção.</div>
     </aside>
     <div className="lg:pl-60">
-      <header className="sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200 bg-white px-4 py-2 sm:px-8">
+      <header className="sticky top-2 z-20 mx-3 mt-3 flex min-h-[72px] flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border border-slate-200/80 bg-white/95 px-3 py-3 shadow-lg shadow-slate-900/5 backdrop-blur-md sm:mx-6 sm:px-5">
         <div className="flex min-w-0 items-center gap-3"><Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menu" aria-expanded={mobile} aria-controls="sg-menu" onClick={()=>setMobile(true)}><Menu size={20}/></Button><div className="truncate text-sm font-semibold">SG-OJM <span className="mx-2 hidden text-slate-300 xl:inline">/</span><span className="hidden font-normal text-slate-500 xl:inline">{active==="painel"?"Visão geral":section?.title}</span></div></div>
-        <div className="order-3 w-full sm:order-none sm:w-auto sm:min-w-0 sm:max-w-md sm:flex-1"><GlobalSearch items={navigation} onNavigate={go}/></div>
-        <div className="flex shrink-0 items-center gap-3">{onExit&&<Button variant="outline" size="sm" onClick={onExit}>Sair</Button>}<span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">DEMO</span><div className="grid size-9 place-items-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-900" aria-label="Utilizador de demonstração">DT</div></div>
+        <div className="order-3 w-full md:order-none md:w-auto md:min-w-0 md:max-w-xl md:flex-1"><GlobalSearch items={navigation} onNavigate={go}/></div>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3"><NotificationCenter/>{onExit&&<Button variant="outline" size="sm" onClick={onExit}>Sair</Button>}<span className="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 sm:inline-flex">DEMO</span><div className="grid size-9 place-items-center rounded-full shadow-sm bg-emerald-100 text-xs font-bold text-emerald-900" aria-label="Utilizador de demonstração">DT</div></div>
       </header>
       <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:p-6">
         {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div>{active!=="painel"&&<Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button>}</div>}

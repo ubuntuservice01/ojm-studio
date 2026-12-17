@@ -6,6 +6,7 @@ on:
     paths:
       - 'src/**'
       - 'public/**'
+      - 'scripts/check-print.ts'
       - 'package.json'
       - 'bun.lock'
       - '*config.*'
@@ -48,3 +49,11 @@ jobs:
       - name: Compilar
         if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
         run: bun run build
+      - name: Validar impressão A4 no Chromium
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: |
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null || ! command -v pdfimages >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          bun scripts/check-print.ts

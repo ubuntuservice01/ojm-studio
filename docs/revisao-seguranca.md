@@ -17,3 +17,16 @@ Antes de uma eventual implantação, é indispensável uma revisão independente
 
 ## Aceitação visual
 Verificar ecrãs de 360, 768 e 1440 px, zoom 100% e 200%, teclado, foco, saída e reinício da demonstração, campos desactivados, menus, filtros, notificações fictícias e impressão. Validar que nenhum dado pessoal é solicitado e que o relatório exclui campos não seleccionados. Registar resultado real, sem marcar itens não executados.
+
+
+## Revisão de 17/12/2026
+Evidência anterior: execução 49965961753 (commit a55c594), 36 testes funcionais, 8 variantes A4, 2 variantes de importação de folha de cálculo em LibreOffice, TypeScript e build aprovados.
+
+Nesta revisão: respostas HTTP do servidor com nosniff, política de referência no-referrer, no-store para HTML/JSON/erros, noindex/nofollow no HTML e desactivação de câmara/microfone/geolocalização nas páginas HTML. Preservado cache de recursos estáticos, redireccionamentos e política de enquadramento do Lovable. Testes unitários incluídos. Ficheiros locais de credenciais acrescentados ao gitignore; isto não elimina segredos históricos e não substitui revisão de segredos.
+
+### Verificação pendente
+- Confirmar nova execução CI e cabeçalhos HTTP no alojamento efectivo (recursos servidos directamente pelo edge podem não passar por src/server.ts).
+- Rever CSP, frame-ancestors, HTTPS/HSTS e telemetria de erros no ambiente de alojamento; não se presume que estejam configurados.
+- Rever dependências, permissões do repositório, retenção de logs e processo de incidentes com responsável autorizado.
+- Manter apenas exemplos sintéticos. Não há autenticação, armazenamento privado, auditoria real ou cópias de segurança de dados. A recuperação do código via Git não equivale ao restauro de uma base de dados.
+- Não houve acesso, verificação de identidade ou alteração ao Supabase nesta revisão.

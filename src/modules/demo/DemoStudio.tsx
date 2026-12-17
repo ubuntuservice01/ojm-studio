@@ -13,7 +13,8 @@ import { initialMerit } from "./merit-demo";
 import { GlobalSearch } from "./GlobalSearch";
 import { NotificationCenter } from "./NotificationCenter";
 import { FloatingNavigation } from "./FloatingNavigation";
-import { ProcessDemo, ActivityDemo, OfflinePreview } from "./PhaseTwoDemo";
+import { ActivityOverviewDemo } from "./ActivityOverviewDemo";
+import { ProcessDemo, OfflinePreview } from "./PhaseTwoDemo";
 import { initialProcesses } from "./phase-two-demo";
 import { FinanceDemo, ArchiveDemo, CommunicationPreview, PhaseThreeOverview } from "./PhaseThreeDemo";
 import { InstitutionalSamples } from "./InstitutionalSamples";
@@ -93,9 +94,9 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
         {active==="membros"&&<><PhaseOnePreview onLog={log}/><InstitutionalSamples kind="ficha" onLog={log}/></>}
         {active==="registos"&&<RegistrationDashboardDemo/>}
         {active==="relatorios"&&<ReportPreview onLog={log}/>}
-        {active==="administracao"&&<LocalAudit events={events}/>}
+        {active==="administracao"&&<><LocalAudit events={events}/><OfflinePreview/></>}
         {active==="processos"&&<ProcessDemo items={processes} onChange={setProcesses} onLog={log}/>}
-        {active==="actividades"&&<><ActivityDemo/><OfflinePreview/></>}
+        {active==="actividades"&&<ActivityOverviewDemo onLog={log}/>}
         {active==="quotas"&&<FinanceDemo onLog={log}/>}
         {active==="documentos"&&<ArchiveDemo onLog={log}/>}
         {active==="comunicacao"&&<CommunicationPreview/>}

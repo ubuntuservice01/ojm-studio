@@ -1,4 +1,5 @@
 // Fixed synthetic samples only; no inputs from member records or personal data.
+import {officeActivityReport} from "./office-activity-demo";
 import {projectAggregate} from "./aggregate-demo";
 import { demoAuthor } from "./demo-audit";
 import { projectReport, type ReportOptions } from "./report-projection";
@@ -21,7 +22,7 @@ function logoImage(data:string,label:string){
  return /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(data)?'<img class="logo" src="'+esc(data)+'" alt="'+esc(label)+'">':'<span class="logo-placeholder">'+esc(label)+'</span>';
 }
 export function sampleHtml(kind:SampleDocument,logoData:string,generated:string,options:ReportOptions={},nationalEmblemData=""){
- const d=kind==="relatorio"?(options.aggregateDemo?projectAggregate(options.aggregateDemo):{...samples.relatorio,...projectReport(options.fields)}):samples[kind];
+ const d=kind==="relatorio"?(options.officeActivityDemo?officeActivityReport():options.aggregateDemo?projectAggregate(options.aggregateDemo):{...samples.relatorio,...projectReport(options.fields)}):samples[kind];
  const columns=d.columns;
  const rows:readonly (readonly (string|number)[])[]=d.rows;
  const totals=kind==="financeiro"?["TOTAL GERAL",12700,5200,7500]:null;
@@ -33,7 +34,7 @@ export function sampleHtml(kind:SampleDocument,logoData:string,generated:string,
 }
 // SpreadsheetML has no embedded image support. Keep the same text hierarchy and manual signature.
 export function sampleSpreadsheet(generated:string,options:ReportOptions={}){
- const d=options.aggregateDemo?projectAggregate(options.aggregateDemo):{...samples.relatorio,...projectReport(options.fields)};
+ const d=options.officeActivityDemo?officeActivityReport():options.aggregateDemo?projectAggregate(options.aggregateDemo):{...samples.relatorio,...projectReport(options.fields)};
  const columnCount=Math.max(3,d.columns.length),merge=columnCount-1;
  const cell=(value:string|number,style="Normal",merge=0)=>'<Cell ss:StyleID="'+style+'"'+(merge?' ss:MergeAcross="'+merge+'"':'')+'><Data ss:Type="'+(typeof value==="number"?"Number":"String")+'">'+esc(value)+'</Data></Cell>';
  const row=(cells:string,height?:number)=>'<Row'+(height?' ss:Height="'+height+'"':'')+'>'+cells+'</Row>';

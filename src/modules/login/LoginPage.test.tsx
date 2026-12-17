@@ -7,7 +7,7 @@ describe("demo-only entry",()=>{
   render(<LoginPage onDemo={vi.fn()}/>);
   expect((screen.getByPlaceholderText("Utilizador") as HTMLInputElement).disabled).toBe(true);
   expect((screen.getByPlaceholderText("Palavra-passe") as HTMLInputElement).disabled).toBe(true);
-  expect((screen.getByRole("button",{name:"Entrar",exact:true}) as HTMLButtonElement).disabled).toBe(true);
+  expect((screen.getByRole("button",{name:/^Entrar$/}) as HTMLButtonElement).disabled).toBe(true);
  });
  it("requires acknowledgement before entering demo",()=>{
   const onDemo=vi.fn();render(<LoginPage onDemo={onDemo}/>);

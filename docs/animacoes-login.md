@@ -1,3 +1,3 @@
-# Animações do login
+# Login estático
 
-Entrada do cartão (460 ms), emblema (480 ms), sequência de controlos (300 ms com atrasos curtos), passagem única de luz (850 ms) sobre a imagem original e micro-interacção de botões activos. CSS puro; sem novas dependências. Sem movimentos permanentes. Preferência de movimento reduzido respeitada; foco de teclado cancela a entrada. Sem alteração da geometria, autenticação ou dados. Rever no Lovable em desktop, telemóvel e movimento reduzido. A renderização visual das animações não foi verificada remotamente.
+Por solicitação do utilizador, foram removidas as animações de entrada do cartão, logótipo e formulário, a passagem de luz e os efeitos de deslocamento dos botões. As transições também estão desactivadas no login. Mantêm-se o enquadramento, as cores, a faixa tricolor ajustada, o destaque do botão de demonstração e o rodapé compacto. A interacção e os estados de foco permanecem disponíveis, sem movimento. Sem alterações à autenticação ou a outras páginas.

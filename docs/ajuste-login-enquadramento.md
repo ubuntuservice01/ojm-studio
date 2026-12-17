@@ -1,0 +1,3 @@
+# Ajuste de enquadramento — login
+
+O cartão completo foi reduzido para máximo 1200 px, com largura adaptada à janela e altura disponível. O formulário está centrado com máximo 410 px, logótipo e controlos menores e margens interiores equilibradas. Em ecrãs baixos mantém-se a leitura e permite-se deslocamento vertical se necessário, sem escala artificial. Mantida a imagem original e disposição empilhada em telemóveis. Não foram alterados autenticação nem conteúdo. Verificar visualmente no Lovable a 1366×768, 1920×1080, 390×844 e zoom 200%; não se presume que todos os conteúdos caibam em qualquer altura.

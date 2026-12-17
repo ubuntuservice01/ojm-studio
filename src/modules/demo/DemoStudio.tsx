@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import "./studio-header.css";
+import { verifyAccount, type PreviewAccount } from "../login/account-auth";
 import { ClipboardPlus, Home, LockKeyhole, LogOut, PanelLeftClose, PanelLeftOpen, Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,10 +46,11 @@ const statusClass = (value:string) => ["Activo","Pago","Concluído"].includes(va
 const DEMO_LOCK_DELAY = 50 * 1000;
 const DEMO_UNLOCK_PASSWORD = "OJM2026";
 
-function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: () => void }) {
+function DemoLockScreen({ account, onUnlock, onExit }: { account?: PreviewAccount | null; onUnlock: () => void; onExit?: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const element = dialog.current;
@@ -56,13 +58,23 @@ function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: (
     return () => { if (element?.open) element.close(); };
   }, []);
 
-  function unlock(event: FormEvent<HTMLFormElement>) {
+  async function unlock(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (password === DEMO_UNLOCK_PASSWORD) {
-      onUnlock();
-    } else {
+    if (busy || !password) return;
+    const entered = password;
+    setPassword("");
+    setBusy(true);
+    setError(false);
+    try {
+      const valid = account
+        ? (await verifyAccount(account.email, entered)).id === account.id
+        : entered === DEMO_UNLOCK_PASSWORD;
+      if (valid) onUnlock();
+      else setError(true);
+    } catch {
       setError(true);
-      setPassword("");
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -80,13 +92,13 @@ function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: (
           <p className="mt-4 text-xs font-bold uppercase tracking-widest text-red-300">SG-OJM · Demonstração</p>
           <div className="mx-auto mt-7 grid size-14 place-items-center rounded-2xl border border-white/15 bg-white/10"><LockKeyhole size={26} aria-hidden="true" /></div>
           <h1 id="sg-lock-title" className="mt-4 text-2xl font-bold">Sessão bloqueada</h1>
-          <p id="sg-lock-description" className="mt-2 text-sm leading-relaxed text-slate-300">Introduza a palavra-passe de teste para continuar exactamente onde ficou.</p>
+          <p id="sg-lock-description" className="mt-2 text-sm leading-relaxed text-slate-300">{account ? "Introduza a palavra-passe da sua conta para continuar." : "Introduza a palavra-passe de teste para continuar exactamente onde ficou."}</p>
           <form className="mt-6 space-y-3" onSubmit={unlock}>
-            <label htmlFor="sg-lock-password" className="block text-left text-sm font-medium">Palavra-passe de demonstração</label>
-            <input id="sg-lock-password" type="password" autoComplete="off" required value={password} onChange={event => { setPassword(event.target.value); setError(false); }} aria-invalid={error} aria-describedby="sg-lock-hint" className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-base text-white outline-none focus:ring-2 focus:ring-red-400" />
-            {error && <p role="alert" className="text-sm text-red-300">Palavra-passe incorrecta. Tente novamente.</p>}
-            <button type="submit" className="w-full rounded-xl bg-red-700 px-4 py-3 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={!password}>Desbloquear</button>
-            <p id="sg-lock-hint" className="text-xs leading-relaxed text-slate-300">Palavra-passe de teste: OJM2026. Este bloqueio é apenas demonstrativo; não utilize dados ou credenciais reais.</p>
+            <label htmlFor="sg-lock-password" className="block text-left text-sm font-medium">{account ? "Palavra-passe da conta" : "Palavra-passe de demonstração"}</label>
+            <input id="sg-lock-password" type="password" autoComplete={account ? "current-password" : "off"} required disabled={busy} value={password} onChange={event => { setPassword(event.target.value); setError(false); }} aria-invalid={error} aria-describedby="sg-lock-hint" className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-base text-white outline-none focus:ring-2 focus:ring-red-400" />
+            {error && <p role="alert" className="text-sm text-red-300">Não foi possível desbloquear. Verifique a palavra-passe e a ligação.</p>}
+            <button type="submit" className="w-full rounded-xl bg-red-700 px-4 py-3 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={!password || busy}>{busy ? "A validar..." : "Desbloquear"}</button>
+            <p id="sg-lock-hint" className="text-xs leading-relaxed text-slate-300">{account ? "A palavra-passe é validada pelo Supabase. O painel contém apenas dados fictícios." : "Palavra-passe de teste: OJM2026. Este bloqueio é apenas demonstrativo; não utilize dados ou credenciais reais."}</p>
           </form>
           {onExit && <button type="button" onClick={onExit} className="mt-5 rounded-lg px-3 py-2 text-sm text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-white">Terminar sessão de demonstração</button>}
         </section>
@@ -95,7 +107,7 @@ function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: (
   );
 }
 
-export function DemoStudio({onExit}:{onExit?:()=>void}) {
+export function DemoStudio({onExit,account}:{onExit?:()=>void;account?:PreviewAccount|null}) {
   const [active,setActive] = useState<Section>("painel");
   const [merit,setMerit]=useState(initialMerit);
   const [processes,setProcesses]=useState(initialProcesses);
@@ -192,6 +204,6 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 py-4 text-xs text-slate-500"><span>SG-OJM · Desenvolvido por <a href="https://ubuntuservice.digital/" target="_blank" rel="noopener noreferrer" className="font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-red-700">Ubuntu Service, Limitada</a></span><span className="flex items-center gap-2"><Activity size={14}/> Protótipo local · sem sincronização</span></footer>
       </main>
     </div>
-    {locked && <DemoLockScreen onUnlock={()=>setLocked(false)} {...(onExit ? {onExit} : {})}/>}
+    {locked && <DemoLockScreen account={account ?? null} onUnlock={()=>setLocked(false)} {...(onExit ? {onExit} : {})}/>}
   </div>;
 }

@@ -1,6 +1,7 @@
 import { ArrowUpRight, Users, UserRoundCheck, UserRound, Network, ChevronRight, Wallet, Clock3, CalendarDays } from "lucide-react";
 import { CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { GenderDistributionChart } from "./GenderDistributionChart";
 import { DashboardCard } from "./DashboardCard";
 import { getOrganisationSummary } from "./organisation-summary";
 import type { Section, DemoRow, DemoUnit } from "./demo-data";
@@ -29,10 +30,7 @@ export function OrganisationOverview({onNavigate,onOpenLevel,members,units}:{onN
             <div className="text-sm font-medium text-muted-foreground">{label}</div><div className="mt-1 text-3xl font-semibold tabular-nums">{nf.format(value)}</div><div className="mt-1 text-xs text-muted-foreground">{caption}</div>
           </div>)}
         </div>
-        <div className="space-y-2 border-t px-4 py-4 sm:px-6">
-          <div className="flex flex-wrap justify-between gap-2 text-xs font-medium"><span className="text-violet-700">Mulheres · {percent(d.women)}%</span><span className="text-blue-700">Homens · {percent(d.men)}%</span>{d.unspecified>0&&<span>Não indicado · {percent(d.unspecified)}%</span>}</div>
-          <div className="flex h-3 overflow-hidden rounded-full bg-muted" aria-label="Distribuição agregada por género">{[{v:d.women,c:"bg-violet-500"},{v:d.men,c:"bg-blue-500"},{v:d.unspecified,c:"bg-slate-400"}].map((s,i)=><div key={i} className={s.c} style={{width:(d.total?s.v/d.total*100:0)+"%"}}/>)}</div>
-        </div>
+        <GenderDistributionChart women={d.women} men={d.men} unspecified={d.unspecified}/>
       </CardContent>
     </DashboardCard>
     <DashboardCard className="col-span-12">

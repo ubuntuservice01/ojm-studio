@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Inbox,Clock,ClipboardCheck,CheckCircle2,XCircle,LayoutTemplate,Eye} from "lucide-react";
+import {Inbox,Clock,ClipboardCheck,CheckCircle2,XCircle,LayoutTemplate,Eye,Link2,Copy,ExternalLink} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from "@/components/ui/dialog";
 import {ExampleReview, type SectionNotes} from "./ExampleReview";
@@ -35,6 +35,10 @@ export function RegistrationDashboardDemo(){
    </div>
    <span className="text-xs text-muted-foreground">Demonstração interna</span>
   </div>
+  <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-background p-4 shadow-sm" aria-label="Link de pré-registo">
+   <div className="flex min-w-0 flex-1 items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-800"><Link2 size={20}/></span><div className="min-w-0"><h2 className="text-sm font-semibold">Link de pré-registo</h2><p className="mt-1 text-xs text-muted-foreground">Ligação ainda não publicada · demonstração interna</p></div></div>
+   <div className="flex flex-wrap gap-2"><Button size="sm" disabled title="Não existe ligação pública nesta demonstração"><Copy size={15}/> Copiar link</Button><Button size="sm" variant="outline" disabled title="Não existe formulário público"><ExternalLink size={15}/> Abrir formulário</Button><Button size="sm" variant="outline" onClick={()=>setTab("layout")}><Eye size={15}/> Pré-visualizar</Button></div>
+  </section>
   {tab==="layout"?<RegistrationLayoutDemo/>:<>
    <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">Pedidos de teste independentes. As decisões apenas simulam a revisão de modelos; não admitem pessoas nem alteram o cadastro de membros.</p>
    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">{metrics.map(({label,status,icon:Icon,color})=><button key={status} type="button" aria-pressed={filter===status} onClick={()=>setFilter(status)} className={"min-w-0 rounded-xl border p-4 text-left shadow-sm focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 "+(filter===status?"border-red-800 bg-red-800 text-white shadow-red-900/15":"border-slate-200 bg-background hover:border-red-300")}><span className={"mb-2 grid size-10 place-items-center rounded-xl "+(filter===status?"bg-white/20 text-white":color)}><Icon size={19}/></span><p className={"text-sm font-medium "+(filter===status?"text-white":"text-muted-foreground")}>{label}</p><p className="mt-1 text-2xl font-semibold tabular-nums">{status==="Todos"?samples.length:samples.filter(s=>s.status===status).length}</p></button>)}</div>

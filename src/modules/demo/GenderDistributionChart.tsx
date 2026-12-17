@@ -5,7 +5,7 @@ type Props={women:number;men:number;unspecified:number};
 export function GenderDistributionChart({women,men,unspecified}:Props){
  const total=women+men+unspecified;
  const groups=[
-  {name:"Mulheres",value:women,color:"#8b5cf6",icon:FemaleSymbol},
+  {name:"Mulheres",value:women,color:"#ec4899",icon:FemaleSymbol},
   {name:"Homens",value:men,color:"#3b82f6",icon:MaleSymbol},
   {name:"Não indicado",value:unspecified,color:"#94a3b8",icon:UserRound}
  ].filter((g,i)=>i<2||g.value>0);

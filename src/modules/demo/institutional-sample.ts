@@ -1,4 +1,5 @@
 // Fixed synthetic samples only; no inputs from member records or personal data.
+import {projectAggregate} from "./aggregate-demo";
 import { demoAuthor } from "./demo-audit";
 import { projectReport, type ReportOptions } from "./report-projection";
 export type SampleDocument="ficha"|"relatorio"|"recibo"|"financeiro"|"acta"|"oficio";
@@ -20,7 +21,7 @@ function logoImage(data:string,label:string){
  return /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(data)?'<img class="logo" src="'+esc(data)+'" alt="'+esc(label)+'">':'<span class="logo-placeholder">'+esc(label)+'</span>';
 }
 export function sampleHtml(kind:SampleDocument,logoData:string,generated:string,options:ReportOptions={},nationalEmblemData=""){
- const d=kind==="relatorio"?{...samples.relatorio,...projectReport(options.fields)}:samples[kind];
+ const d=kind==="relatorio"?(options.aggregateDemo?projectAggregate(options.aggregateDemo):{...samples.relatorio,...projectReport(options.fields)}):samples[kind];
  const columns=d.columns;
  const rows:readonly (readonly (string|number)[])[]=d.rows;
  const totals=kind==="financeiro"?["TOTAL GERAL",12700,5200,7500]:null;
@@ -32,7 +33,8 @@ export function sampleHtml(kind:SampleDocument,logoData:string,generated:string,
 }
 // SpreadsheetML has no embedded image support. Keep the same text hierarchy and manual signature.
 export function sampleSpreadsheet(generated:string,options:ReportOptions={}){
- const d={...samples.relatorio,...projectReport(options.fields)};
+ const d=options.aggregateDemo?projectAggregate(options.aggregateDemo):{...samples.relatorio,...projectReport(options.fields)};
+ const columnCount=Math.max(3,d.columns.length),merge=columnCount-1;
  const cell=(value:string|number,style="Normal",merge=0)=>'<Cell ss:StyleID="'+style+'"'+(merge?' ss:MergeAcross="'+merge+'"':'')+'><Data ss:Type="'+(typeof value==="number"?"Number":"String")+'">'+esc(value)+'</Data></Cell>';
  const row=(cells:string,height?:number)=>'<Row'+(height?' ss:Height="'+height+'"':'')+'>'+cells+'</Row>';
  const borders='<Borders>'+["Top","Bottom","Left","Right"].map(p=>'<Border ss:Position="'+p+'" ss:LineStyle="Continuous" ss:Weight="1"/>').join("")+'</Borders>';
@@ -41,9 +43,9 @@ export function sampleSpreadsheet(generated:string,options:ReportOptions={}){
  return '<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>'+
  '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:x="urn:schemas-microsoft-com:office:excel"><Styles>'+
  '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:WrapText="1"/>'+font+'</Style><Style ss:ID="Normal">'+font+'</Style><Style ss:ID="Bold">'+centered+'<Font ss:FontName="Times New Roman" ss:Size="12" ss:Bold="1"/></Style><Style ss:ID="Italic"><Font ss:FontName="Times New Roman" ss:Size="12" ss:Italic="1"/></Style><Style ss:ID="Header">'+centered+borders+'<Font ss:FontName="Times New Roman" ss:Size="12" ss:Bold="1"/><Interior ss:Color="#EEEEEE" ss:Pattern="Solid"/></Style><Style ss:ID="Grid">'+borders+font+'</Style><Style ss:ID="Number"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>'+borders+font+'</Style><Style ss:ID="Signature">'+centered+'<Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style><Style ss:ID="Small"><Font ss:FontName="Arial" ss:Size="8"/></Style><Style ss:ID="Red"><Interior ss:Color="#A71920" ss:Pattern="Solid"/></Style><Style ss:ID="Green"><Interior ss:Color="#006B45" ss:Pattern="Solid"/></Style><Style ss:ID="Yellow"><Interior ss:Color="#EAB308" ss:Pattern="Solid"/></Style></Styles>'+
- '<Worksheet ss:Name="Relatório de exemplo"><Table><Column ss:Width="285"/><Column ss:Width="95"/><Column ss:Width="95"/>'+
- row(cell(disclaimer,"Bold",2))+heading.map(v=>row(cell(v,"Bold",2))).join("")+row(cell(d.title,"Bold",2))+'<Row/>'+row(cell("Tabela 1","Bold",2))+row(cell(d.table,"Italic",2))+row(d.columns.map(v=>cell(v,"Header")).join(""))+
+ '<Worksheet ss:Name="Relatório de exemplo"><Table>'+Array.from({length:columnCount},(_,i)=>'<Column ss:Width="'+(options.aggregateDemo?125:i===0?285:95)+'"/>').join("")+
+ row(cell(disclaimer,"Bold",merge))+heading.map(v=>row(cell(v,"Bold",merge))).join("")+row(cell(d.title,"Bold",merge))+'<Row/>'+row(cell("Tabela 1","Bold",merge))+row(cell(d.table,"Italic",merge))+row(d.columns.map(v=>cell(v,"Header")).join(""))+
  d.rows.map(values=>row(values.map(v=>cell(v,typeof v==="number"?"Number":"Grid")).join(""))).join("")+
- row(cell("Nota. "+d.note,"Italic",2),30)+'<Row/>'+row(cell(titleSignature,"Bold",2))+row(cell("","Signature",2),71)+row(cell(demoAuthor,"Bold",2))+row(cell(role,"Bold",2))+'<Row/>'+row(cell("","Red")+cell("","Yellow")+cell("","Green"),3)+row(cell("Gerado por: "+demoAuthor+" · "+generated,"Small",2))+row(cell("SG-OJM · Ubuntu Service, Limitada · Exemplo fictício","Small",2))+
+ row(cell("Nota. "+d.note,"Italic",merge),30)+'<Row/>'+row(cell(titleSignature,"Bold",merge))+row(cell("","Signature",merge),71)+row(cell(demoAuthor,"Bold",merge))+row(cell(role,"Bold",merge))+'<Row/>'+row(cell("","Red")+cell("","Yellow")+cell("","Green"),3)+row(cell("Gerado por: "+demoAuthor+" · "+generated,"Small",merge))+row(cell("SG-OJM · Ubuntu Service, Limitada · Exemplo fictício","Small",merge))+
  '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="'+(options.landscape?'Landscape':'Portrait')+'"/><Header x:Data="&amp;LSG-OJM — DEMONSTRAÇÃO"/><Footer x:Data="&amp;LUbuntu Service, Limitada&amp;RPágina &amp;P de &amp;N"/><PageMargins x:Bottom="1" x:Left="1" x:Right="1" x:Top="1"/></PageSetup><FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print><DoNotDisplayGridlines/></WorksheetOptions></Worksheet></Workbook>';
 }

@@ -17,6 +17,7 @@ import { initialProcesses } from "./phase-two-demo";
 import { FinanceDemo, ArchiveDemo, CommunicationPreview, PhaseThreeOverview } from "./PhaseThreeDemo";
 import { InstitutionalSamples } from "./InstitutionalSamples";
 import { PhaseOnePreview } from "./PhaseOnePreview";
+import {AggregateExportDialog} from "./AggregateExportDialog";
 import { ReportPreview, LocalAudit } from "./ReportPreview";
 import { makeDemoEvent, type DemoEvent, type LogDemoEvent } from "./demo-audit";
 
@@ -70,7 +71,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3"><NotificationCenter/>{onExit&&<Button variant="outline" size="sm" onClick={onExit}>Sair</Button>}<span className="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 sm:inline-flex">DEMO</span><div className="grid size-9 place-items-center rounded-full shadow-sm bg-emerald-100 text-xs font-bold text-emerald-900" aria-label="Utilizador de demonstração">DT</div></div>
       </header>
       <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:p-6">
-        {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div><Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button></div>}
+        {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div><div className="flex flex-wrap gap-2">{(active==="membros"||active==="relatorios")&&<AggregateExportDialog onLog={log}/>}<Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button></div></div>}
         {active==="membros"&&<><PhaseOnePreview onLog={log}/><InstitutionalSamples kind="ficha" onLog={log}/></>}
         {active==="relatorios"&&<ReportPreview onLog={log}/>}
         {active==="administracao"&&<LocalAudit events={events}/>}

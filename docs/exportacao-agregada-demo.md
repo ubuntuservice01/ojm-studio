@@ -1,0 +1,3 @@
+# Centro de exportação — demonstração
+
+Botão Exportar dados nos módulos Membros e Relatórios, janela de configuração responsiva, âmbito territorial e unidades A/B fictícias, habilitações literárias, selecção de campos, orientação A4, pré-visualização e HTML/PDF/Excel XML através do padrão existente. Dados numéricos inventados e independentes da estrutura e dos registos de membros. Não há ligação ao Supabase, exportação nominal, contactos ou dados reais. Ficha individual de exemplo anterior permanece independente. A exportação Excel XML mantém limitações de imagem; nova validação automática e revisão visual são necessárias.

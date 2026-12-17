@@ -57,6 +57,8 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
   const rows = section?.rows.filter(r => (filter==="Todos"||r.status===filter) && [r.title,r.id,r.detail,r.date,r.status].join(" ").toLocaleLowerCase().includes(query.toLocaleLowerCase().trim())) ?? [];
   if(!profile)return <DemoProfileSetup onCreate={p=>{setProfile(p);log("Perfil fictício iniciado","Demonstração","Concluído");}} {...(onExit?{onExit}:{})}/>;
   const district=demoUnits.find(u=>u.id===profile.districtId);
+  // Presentation example only; do not change the fictional district or its scope.
+  const districtDisplayName=district?.name==="Distrito de demonstração"?"Lichinga":district?.name??"Distrito";
   const province=demoUnits.find(u=>u.id===profile.provinceId);
   const scopedUnits=unitsInDistrict(profile);
   const scopedMembers=membersInScope(allRows,profile.districtId);
@@ -64,7 +66,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
   const openLevel=(value:DistrictLevel)=>{go("estrutura");setLevel(value);};
   return <div className="min-h-screen bg-slate-100/70 text-foreground">
     <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Saltar para o conteúdo</a>
-    <FloatingNavigation items={navigation} active={active} district={district?.name??"Distrito"} mobile={mobile} collapsed={collapsed} onClose={()=>setMobile(false)} onCollapse={()=>setCollapsed(v=>!v)} onNavigate={go}/>
+    <FloatingNavigation items={navigation} active={active} district={districtDisplayName} mobile={mobile} collapsed={collapsed} onClose={()=>setMobile(false)} onCollapse={()=>setCollapsed(v=>!v)} onNavigate={go}/>
     <div className={"min-w-0 transition-[padding] duration-200 motion-reduce:transition-none "+(collapsed?"lg:pl-[5.5rem]":"lg:pl-[16.75rem]")}>
       <header className="sg-studio-header sticky top-3 z-20 mx-3 mt-3 flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl border px-3 py-2.5 text-white sm:mx-6 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -72,7 +74,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
           <Button variant="outline" size="icon" className="sg-header-control hidden size-9 lg:inline-flex" aria-label={collapsed?"Expandir menu lateral":"Recolher menu lateral"} aria-expanded={!collapsed} aria-controls="sg-menu" onClick={()=>setCollapsed(v=>!v)}>{collapsed?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}</Button>
           <div className="flex min-w-0 items-center gap-2.5">
             <img src="/branding/OJM_Emblem.svg.webp" alt="OJM" className="h-10 w-10 shrink-0 object-contain"/>
-            <div className="min-w-0"><p className="text-base font-semibold leading-tight tracking-tight">SG-OJM</p><p className="max-w-[145px] truncate text-[11px] leading-snug text-white/85" title={district?.name}>{district?.name??"Distrito"}</p></div>
+            <div className="min-w-0"><p className="max-w-[170px] truncate text-lg font-bold uppercase leading-tight tracking-tight" title={districtDisplayName}>{districtDisplayName}</p><p className="text-[11px] leading-snug text-white/85">SG-OJM · Demonstração</p></div>
           </div>
           <div className="ml-1 hidden items-center gap-2 border-l border-white/25 pl-3 2xl:flex"><button type="button" className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-medium hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white" onClick={()=>go("painel")} aria-label="Ir para a visão geral"><Home size={16}/> SG-OJM</button><span className="max-w-[125px] truncate rounded-full bg-red-600 px-3 py-1.5 text-xs font-medium text-white">{active==="painel"?"Visão geral":section?.title}</span></div>
         </div>

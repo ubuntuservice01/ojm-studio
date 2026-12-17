@@ -61,16 +61,16 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
   const scopedMembers=membersInScope(allRows,profile.districtId);
   const onMemberChange=(next:DemoRow[])=>setAllRows(prev=>[...prev.filter(r=>!membersInScope([r],profile.districtId).length),...next.filter(r=>scopedUnits.some(u=>u.id===r.unitId&&u.level==="Célula"))]);
   const openLevel=(value:DistrictLevel)=>{go("estrutura");setLevel(value);};
-  return <div className="min-h-screen bg-slate-50/80 text-foreground">
+  return <div className="min-h-screen bg-slate-100/70 text-foreground">
     <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Saltar para o conteúdo</a>
     <FloatingNavigation items={navigation} active={active} district={district?.name??"Distrito"} mobile={mobile} collapsed={collapsed} onClose={()=>setMobile(false)} onCollapse={()=>setCollapsed(v=>!v)} onNavigate={go}/>
     <div className={"min-w-0 transition-[padding] duration-200 motion-reduce:transition-none "+(collapsed?"lg:pl-[5.5rem]":"lg:pl-[16.75rem]")}>
-      <header className="sticky top-3 z-20 mx-3 mt-3 flex min-h-[72px] flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border border-slate-200/80 bg-white/95 px-3 py-3 shadow-md shadow-slate-900/5 backdrop-blur-md sm:mx-6 sm:px-5">
+      <header className="sticky top-3 z-20 mx-3 mt-3 flex min-h-[60px] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/95 px-3 py-2 shadow-md shadow-slate-900/5 backdrop-blur-md sm:mx-6 sm:px-5">
         <div className="flex min-w-0 items-center gap-3"><Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menu" aria-expanded={mobile} aria-controls="sg-menu" onClick={()=>setMobile(true)}><Menu size={20}/></Button><div className="truncate text-sm font-semibold">SG-OJM <span className="mx-2 hidden text-slate-300 xl:inline">/</span><span className="hidden font-normal text-slate-500 xl:inline">{active==="painel"?"Visão geral":section?.title}</span></div></div>
         <div className="order-3 w-full md:order-none md:w-auto md:min-w-0 md:max-w-xl md:flex-1"><GlobalSearch items={navigation} onNavigate={go}/></div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3"><NotificationCenter/>{onExit&&<Button variant="outline" size="sm" onClick={onExit}>Sair</Button>}<span className="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 sm:inline-flex">DEMO</span><div className="grid size-9 place-items-center rounded-full shadow-sm bg-emerald-100 text-xs font-bold text-emerald-900" aria-label="Utilizador de demonstração">DT</div></div>
       </header>
-      <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:p-6">
+      <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:px-6 sm:py-4">
         {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div><div className="flex flex-wrap gap-2">{(active==="membros"||active==="relatorios")&&<AggregateExportDialog onLog={log}/>}<Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button></div></div>}
         {active==="membros"&&<><PhaseOnePreview onLog={log}/><InstitutionalSamples kind="ficha" onLog={log}/></>}
         {active==="relatorios"&&<ReportPreview onLog={log}/>}

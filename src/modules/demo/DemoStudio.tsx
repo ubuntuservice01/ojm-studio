@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import "./studio-header.css";
-import { ClipboardPlus, Home, LogOut, PanelLeftClose, PanelLeftOpen, Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
+import { ClipboardPlus, Home, LockKeyhole, LogOut, PanelLeftClose, PanelLeftOpen, Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sections, demoUnits, type Section, type DemoRow } from "./demo-data";
@@ -42,6 +42,58 @@ const navigation: {key:Section;label:string;icon:LucideIcon}[] = [
 const panel = "rounded-xl border border-slate-200 bg-white shadow-sm";
 const statusClass = (value:string) => ["Activo","Pago","Concluído"].includes(value) ? "bg-emerald-50 text-emerald-800" : ["Em análise","Em atraso","Submetido","Agendado"].includes(value) ? "bg-amber-50 text-amber-900" : "bg-slate-100 text-slate-700";
 
+const DEMO_LOCK_DELAY = 5 * 60 * 1000;
+
+function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [pin, setPin] = useState("");
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (element && !element.open) element.showModal();
+    return () => { if (element?.open) element.close(); };
+  }, []);
+
+  function unlock(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pin === "1234") {
+      onUnlock();
+    } else {
+      setError(true);
+      setPin("");
+    }
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="sg-lock-title"
+      aria-describedby="sg-lock-description"
+      onCancel={event => event.preventDefault()}
+      className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-auto border-0 bg-slate-950 p-0 text-white backdrop:bg-slate-950"
+    >
+      <div className="flex min-h-full items-center justify-center bg-[radial-gradient(ellipse_at_top,_#591c24,_#0f172a_55%)] px-5 py-10">
+        <section className="w-full max-w-sm rounded-3xl border border-white/15 bg-white/5 p-7 text-center shadow-2xl sm:p-9">
+          <img src="/branding/OJM_Emblem.svg.webp" alt="OJM" className="mx-auto h-20 w-20 object-contain" />
+          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-red-300">SG-OJM · Demonstração</p>
+          <div className="mx-auto mt-7 grid size-14 place-items-center rounded-2xl border border-white/15 bg-white/10"><LockKeyhole size={26} aria-hidden="true" /></div>
+          <h1 id="sg-lock-title" className="mt-4 text-2xl font-bold">Sessão bloqueada</h1>
+          <p id="sg-lock-description" className="mt-2 text-sm leading-relaxed text-slate-300">Introduza o PIN de teste para continuar exactamente onde ficou.</p>
+          <form className="mt-6 space-y-3" onSubmit={unlock}>
+            <label htmlFor="sg-lock-pin" className="block text-left text-sm font-medium">PIN de demonstração</label>
+            <input id="sg-lock-pin" type="password" inputMode="numeric" autoComplete="off" maxLength={4} required value={pin} onChange={event => { setPin(event.target.value.replace(/[^0-9]/g, "")); setError(false); }} aria-invalid={error} aria-describedby="sg-lock-hint" className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-xl tracking-[0.4em] text-white outline-none focus:ring-2 focus:ring-red-400" />
+            {error && <p role="alert" className="text-sm text-red-300">PIN incorrecto. Tente novamente.</p>}
+            <button type="submit" className="w-full rounded-xl bg-red-700 px-4 py-3 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={pin.length !== 4}>Desbloquear</button>
+            <p id="sg-lock-hint" className="text-xs leading-relaxed text-slate-300">PIN de teste: 1234. Este bloqueio é apenas demonstrativo; não utilize dados ou credenciais reais.</p>
+          </form>
+          {onExit && <button type="button" onClick={onExit} className="mt-5 rounded-lg px-3 py-2 text-sm text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-white">Terminar sessão de demonstração</button>}
+        </section>
+      </div>
+    </dialog>
+  );
+}
+
 export function DemoStudio({onExit}:{onExit?:()=>void}) {
   const [active,setActive] = useState<Section>("painel");
   const [merit,setMerit]=useState(initialMerit);
@@ -49,6 +101,34 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
   const [events,setEvents]=useState<DemoEvent[]>([]);
   const log:LogDemoEvent=(action,area,result)=>setEvents(prev=>[...prev,makeDemoEvent("DEMO-"+String(prev.length+1).padStart(4,"0"),action,area,result)]);
   const [profile,setProfile]=useState<DemoProfile|null>(null);
+  const [locked, setLocked] = useState(false);
+  const hasProfile = profile !== null;
+
+  useEffect(() => {
+    if (!hasProfile || locked) return;
+    let lastActivity = Date.now();
+    function checkInactivity() {
+      if (Date.now() - lastActivity >= DEMO_LOCK_DELAY) setLocked(true);
+    }
+    function registerActivity() {
+      if (Date.now() - lastActivity >= DEMO_LOCK_DELAY) {
+        setLocked(true);
+      } else {
+        lastActivity = Date.now();
+      }
+    }
+    const events = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"] as const;
+    events.forEach(event => window.addEventListener(event, registerActivity, { passive: true, capture: true }));
+    document.addEventListener("visibilitychange", checkInactivity);
+    window.addEventListener("focus", checkInactivity);
+    const timer = window.setInterval(checkInactivity, 1000);
+    return () => {
+      events.forEach(event => window.removeEventListener(event, registerActivity, true));
+      document.removeEventListener("visibilitychange", checkInactivity);
+      window.removeEventListener("focus", checkInactivity);
+      window.clearInterval(timer);
+    };
+  }, [hasProfile, locked]);
   const [allRows,setAllRows]=useState(()=>sections.membros.rows.map(r=>({...r})));
   const [level,setLevel]=useState<DistrictLevel|null>(null);
   const [mobile,setMobile] = useState(false);
@@ -85,6 +165,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
         <div className="order-3 w-full min-w-0 md:order-none md:w-auto md:max-w-xl md:flex-1"><GlobalSearch items={navigation} onNavigate={go}/></div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <NotificationCenter/>
+          <Button variant="outline" size="icon" className="sg-header-control size-9" aria-label="Bloquear sessão" title="Bloquear sessão" onClick={()=>setLocked(true)}><LockKeyhole size={17}/></Button>
           <span className="hidden rounded-full bg-red-600/90 px-3 py-1.5 text-xs font-semibold text-white sm:inline-flex">DEMO</span>
           <div className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-xs font-bold text-slate-900 shadow-sm" aria-label="Utilizador de demonstração">DT</div>
           {onExit&&<div className="border-l border-white/25 pl-2 sm:pl-3"><Button variant="outline" size="sm" className="sg-header-exit gap-1.5" onClick={onExit}><LogOut size={16}/> Sair</Button></div>}
@@ -110,5 +191,6 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 py-4 text-xs text-slate-500"><span>SG-OJM · Desenvolvido por <a href="https://ubuntuservice.digital/" target="_blank" rel="noopener noreferrer" className="font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-red-700">Ubuntu Service, Limitada</a></span><span className="flex items-center gap-2"><Activity size={14}/> Protótipo local · sem sincronização</span></footer>
       </main>
     </div>
+    {locked && <DemoLockScreen onUnlock={()=>setLocked(false)} {...(onExit ? {onExit} : {})}/>}
   </div>;
 }

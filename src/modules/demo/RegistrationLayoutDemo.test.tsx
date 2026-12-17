@@ -3,6 +3,16 @@ import {describe,it,expect,afterEach} from "vitest";
 import {RegistrationLayoutDemo} from "./RegistrationLayoutDemo";
 afterEach(cleanup);
 describe("internal form layout demonstration",()=>{
+ it("shows only fixed account samples, preview stages and developer credit",()=>{
+  const {container}=render(<RegistrationLayoutDemo/>);
+  expect(screen.getByText("Participante fictício A")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Alternar exemplo"}));
+  expect(screen.getByText("Participante fictício B")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Pré-visualizar Documentos"}));
+  expect(screen.getByText("Documentos ilustrativos — sem carregamento de ficheiros")).toBeTruthy();
+  expect(container.querySelector("input[type=file]")).toBeNull();
+  expect(screen.getByText("Ubuntu Service, Limitada")).toBeTruthy();
+ });
  it("renders a fixed emblem and no editable response inputs or submission",()=>{
   const {container}=render(<RegistrationLayoutDemo/>);
   expect(screen.getAllByAltText("Emblema OJM")).toHaveLength(2);

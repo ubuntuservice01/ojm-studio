@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./studio-header.css";
-import { Home, LogOut, PanelLeftClose, PanelLeftOpen, Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
+import { ClipboardPlus, Home, LogOut, PanelLeftClose, PanelLeftOpen, Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sections, demoUnits, type Section, type DemoRow } from "./demo-data";
@@ -17,6 +17,7 @@ import { ProcessDemo, ActivityDemo, OfflinePreview } from "./PhaseTwoDemo";
 import { initialProcesses } from "./phase-two-demo";
 import { FinanceDemo, ArchiveDemo, CommunicationPreview, PhaseThreeOverview } from "./PhaseThreeDemo";
 import { InstitutionalSamples } from "./InstitutionalSamples";
+import { RegistrationLayoutDemo } from "./RegistrationLayoutDemo";
 import { PhaseOnePreview } from "./PhaseOnePreview";
 import {AggregateExportDialog} from "./AggregateExportDialog";
 import { ReportPreview, LocalAudit } from "./ReportPreview";
@@ -25,6 +26,7 @@ import { makeDemoEvent, type DemoEvent, type LogDemoEvent } from "./demo-audit";
 const navigation: {key:Section;label:string;icon:LucideIcon}[] = [
   {key:"painel",label:"Visão geral",icon:LayoutDashboard},
   {key:"membros",label:"Membros",icon:Users},
+  {key:"registos",label:"Registos",icon:ClipboardPlus},
   {key:"estrutura",label:"Estrutura",icon:Network},
   {key:"processos",label:"Processos",icon:ClipboardList},
   {key:"actividades",label:"Actividades",icon:CalendarDays},
@@ -89,6 +91,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
       <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:px-6 sm:py-4">
         {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div><div className="flex flex-wrap gap-2">{(active==="membros"||active==="relatorios")&&<AggregateExportDialog onLog={log}/>}<Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button></div></div>}
         {active==="membros"&&<><PhaseOnePreview onLog={log}/><InstitutionalSamples kind="ficha" onLog={log}/></>}
+        {active==="registos"&&<RegistrationLayoutDemo/>}
         {active==="relatorios"&&<ReportPreview onLog={log}/>}
         {active==="administracao"&&<LocalAudit events={events}/>}
         {active==="processos"&&<ProcessDemo items={processes} onChange={setProcesses} onLog={log}/>}
@@ -96,7 +99,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
         {active==="quotas"&&<FinanceDemo onLog={log}/>}
         {active==="documentos"&&<ArchiveDemo onLog={log}/>}
         {active==="comunicacao"&&<CommunicationPreview/>}
-        {active==="painel"? <><Dashboard onNavigate={go} onOpenLevel={openLevel} members={scopedMembers} units={scopedUnits} districtName={district?.name??"Distrito"}/><PhaseThreeOverview onNavigate={go}/></>: (active==="estrutura"||active==="membros")?<DistrictBrowser key={active+":"+String(level)} units={scopedUnits} members={scopedMembers} onChange={onMemberChange} districtId={profile.districtId} initialLevel={level} allMembers={active==="membros"}/>: active==="merito"?<MeritDemo state={merit} onChange={setMerit}/>: (active==="processos"||active==="actividades"||active==="quotas"||active==="documentos"||active==="comunicacao")?null: section&&<section className={panel+" overflow-hidden"}>
+        {active==="painel"? <><Dashboard onNavigate={go} onOpenLevel={openLevel} members={scopedMembers} units={scopedUnits} districtName={district?.name??"Distrito"}/><PhaseThreeOverview onNavigate={go}/></>: (active==="estrutura"||active==="membros")?<DistrictBrowser key={active+":"+String(level)} units={scopedUnits} members={scopedMembers} onChange={onMemberChange} districtId={profile.districtId} initialLevel={level} allMembers={active==="membros"}/>: active==="merito"?<MeritDemo state={merit} onChange={setMerit}/>: (active==="registos"||active==="processos"||active==="actividades"||active==="quotas"||active==="documentos"||active==="comunicacao")?null: section&&<section className={panel+" overflow-hidden"}>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4 sm:p-5"><div className="flex w-full flex-wrap gap-2 sm:w-auto"><div className="relative min-w-0 flex-1"><Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"/><Input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Pesquisar registos..." aria-label="Pesquisar registos" className="min-w-0 pl-9 sm:w-64"/></div><select aria-label="Filtrar por situação" value={filter} onChange={e=>setFilter(e.target.value)} className="max-w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm"><option>Todos</option>{Array.from(new Set(section.rows.map(r=>r.status))).map(s=><option key={s}>{s}</option>)}</select></div><p className="text-sm text-slate-500">{rows.length} de {section.rows.length} registos</p></div>
           <div className="overflow-x-auto"><table className="w-full min-w-[600px] text-left text-sm"><thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600"><tr>{section.columns.map(c=><th key={c} scope="col" className="px-5 py-4">{c}</th>)}<th scope="col" className="px-5 py-4">Detalhes</th></tr></thead><tbody className="divide-y divide-slate-100">{rows.map(r=><tr key={r.id} className="hover:bg-slate-50"><td className="px-5 py-4"><div className="font-semibold">{r.title}</div><div className="mt-1 text-xs text-slate-500">{r.id}</div></td><td className="px-5 py-4">{r.detail}</td><td className="px-5 py-4 text-slate-600">{r.date}</td><td className="px-5 py-4"><span className={"whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium "+statusClass(r.status)}>{r.status}</span></td><td className="px-5 py-4"><Button variant="ghost" size="sm" onClick={()=>setSelected(r)}>Ver <ChevronRight size={15}/></Button></td></tr>)}</tbody></table>{rows.length===0&&<div className="p-12 text-center text-sm text-slate-500">Nenhum registo de demonstração encontrado.</div>}</div>
           {selected&&<div className="border-t border-slate-200 bg-slate-50 p-5" aria-live="polite"><div className="flex items-center justify-between"><h2 className="font-bold">{selected.title}</h2><Button size="icon" variant="ghost" aria-label="Fechar detalhes" onClick={()=>setSelected(null)}><X size={18}/></Button></div><dl className="mt-3 grid gap-4 sm:grid-cols-3">{[[section.columns[1],selected.detail],[section.columns[2],selected.date],[section.columns[3],selected.status]].map(([k,v])=><div key={k}><dt className="text-xs text-slate-500">{k}</dt><dd className="mt-1 text-sm font-semibold">{v}</dd></div>)}</dl><p className="mt-4 text-xs text-slate-500">Apenas leitura · dados fictícios</p></div>}

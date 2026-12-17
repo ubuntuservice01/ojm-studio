@@ -3,7 +3,7 @@ import type { Section } from "./demo-data";
 export const searchCategories = ["Todos", "Gestão", "Operações", "Finanças", "Documentos e relatórios", "Administração"] as const;
 export type SearchCategory = typeof searchCategories[number];
 const categoryBySection: Record<Section, Exclude<SearchCategory,"Todos">> = {
- painel:"Gestão", membros:"Gestão", estrutura:"Gestão", merito:"Gestão",
+ painel:"Gestão", membros:"Gestão", registos:"Gestão", estrutura:"Gestão", merito:"Gestão",
  processos:"Operações", actividades:"Operações", comunicacao:"Operações",
  quotas:"Finanças", documentos:"Documentos e relatórios", relatorios:"Documentos e relatórios",
  administracao:"Administração"

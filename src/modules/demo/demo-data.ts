@@ -1,6 +1,6 @@
 // Synthetic, non-identifying examples only. Never insert production data here.
 export type DemoRow = { id: string; title: string; detail: string; date: string; status: string; gender?: "Mulher" | "Homem"; unitId?: string };
-export type Section = "painel" | "membros" | "estrutura" | "processos" | "actividades" | "quotas" | "documentos" | "comunicacao" | "relatorios" | "administracao" | "merito";
+export type Section = "painel" | "membros" | "estrutura" | "processos" | "actividades" | "quotas" | "documentos" | "comunicacao" | "relatorios" | "administracao" | "merito" | "registos";
 export const organisationLevels = ["Província","Distrito","Zona","Localidade","Círculo","Célula"] as const;
 export type OrganisationLevel = typeof organisationLevels[number];
 export type DemoUnit = {id:string;name:string;level:OrganisationLevel;parentId:string|null};
@@ -19,6 +19,7 @@ export const demoUnits: DemoUnit[] = [
   {id:"CEL-03",name:"Célula fictícia C",level:"Célula",parentId:"CIR-03"},
 ];
 export const sections: Record<Exclude<Section, "painel">, { title: string; description: string; columns: [string,string,string,string]; rows: DemoRow[] }> = {
+  registos:{title:"Registos",description:"Área interna de pré-visualização de formulários fictícios, sem recolha ou publicação.",columns:["Modelo","Tipo","Data","Situação"],rows:[]},
   membros: {title:"Membros",description:"Exemplos de fichas de registo, sem nomes ou documentos reais.",columns:["Identificador","Unidade","Data de registo","Situação"],rows:[
     {id:"M-001",title:"Membro de teste 01",detail:"Célula fictícia A",gender:"Mulher",unitId:"CEL-01",date:"02/12/2026",status:"Activo"},
     {id:"M-002",title:"Membro de teste 02",detail:"Célula fictícia B",gender:"Homem",unitId:"CEL-02",date:"04/12/2026",status:"Activo"},

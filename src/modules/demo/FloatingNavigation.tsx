@@ -5,7 +5,7 @@ import type { Section } from "./demo-data";
 
 export type NavigationItem={key:Section;label:string;icon:LucideIcon};
 export const menuGroups:{label:string;keys:Section[]}[]=[
- {label:"Área de trabalho",keys:["painel","membros","estrutura"]},
+ {label:"Área de trabalho",keys:["painel","membros","registos","estrutura"]},
  {label:"Gestão operacional",keys:["processos","actividades","merito"]},
  {label:"Recursos e comunicação",keys:["quotas","documentos","comunicacao"]},
  {label:"Sistema",keys:["relatorios","administracao"]}

@@ -148,3 +148,76 @@
   .sg-login-form{gap:8px;}
   .sg-login-footer{margin-top:6px;}
 }
+
+
+/* One-off, restrained entrance animations. No permanent motion or external libraries.
+   Elements stay visible and usable when animation is unsupported or disabled. */
+@keyframes sg-login-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sg-login-emblem-arrive {
+  from { opacity: 0; transform: translateY(5px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sg-login-control-arrive {
+  from { opacity: 0; translate: 0 7px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sg-login-light {
+  0% { transform: translateX(-165%) skewX(-18deg); opacity: 0; }
+  25% { opacity: .75; }
+  75% { opacity: .5; }
+  100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sg-login-card {
+    animation: sg-login-arrive 460ms cubic-bezier(.2,.7,.25,1) both;
+  }
+  .sg-login-logo {
+    animation: sg-login-emblem-arrive 480ms 100ms ease-out backwards;
+  }
+  .sg-login-form > :not(.sg-login-logo) {
+    animation: sg-login-control-arrive 300ms 140ms ease-out backwards;
+  }
+  .sg-login-form > :nth-child(3) { animation-delay: 185ms; }
+  .sg-login-form > :nth-child(4) { animation-delay: 220ms; }
+  .sg-login-form > :nth-child(5) { animation-delay: 255ms; }
+  .sg-login-form > :nth-child(6) { animation-delay: 290ms; }
+  .sg-login-form > :nth-child(n+7) { animation-delay: 325ms; }
+  .sg-login-hero::after {
+    content: "";
+    position: absolute;
+    inset: -12% auto -12% 0;
+    width: 62%;
+    background: linear-gradient(90deg, transparent, #ffffff18 50%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    animation: sg-login-light 850ms 200ms ease-in-out both;
+  }
+  .sg-login-dev:not(:disabled), .sg-login-submit:not(:disabled) {
+    transition: transform 180ms ease, box-shadow 180ms ease,
+      background 180ms ease, border-color 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sg-login-dev:not(:disabled):hover, .sg-login-submit:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px #10223816;
+    }
+  }
+  .sg-login-dev:not(:disabled):active, .sg-login-submit:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  /* Keyboard focus should not wait for entrance animations. */
+  .sg-login-card:focus-within,
+  .sg-login-form:focus-within > * {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-login *, .sg-login *::before, .sg-login *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

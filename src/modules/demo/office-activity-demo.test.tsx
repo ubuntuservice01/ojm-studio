@@ -1,4 +1,4 @@
-import {render,screen,fireEvent,cleanup} from "@testing-library/react";
+import {render,screen,fireEvent,cleanup,within} from "@testing-library/react";
 import {afterEach,describe,it,expect,vi} from "vitest";
 import {ActivityOverviewDemo} from "./ActivityOverviewDemo";
 import {activitySummary,officeActivityReport} from "./office-activity-demo";
@@ -16,7 +16,13 @@ describe("office activity demonstration",()=>{
   const card=screen.getByRole("button",{name:/Planificadas/});fireEvent.click(card);
   expect(card.getAttribute("aria-pressed")).toBe("true");
   expect(screen.queryByText("Verificação de material de escritório")).toBeNull();
-  expect(screen.getByText("Ensaio de equipamento")).toBeTruthy();
+  expect(within(screen.getByRole("table")).getByText("Ensaio de equipamento")).toBeTruthy();
+ });
+ it("shows the enlarged calendar and next sample activities",()=>{
+  const {container}=render(<ActivityOverviewDemo onLog={vi.fn()}/>);
+  expect(screen.getByText("Próximas actividades")).toBeTruthy();
+  expect(container.querySelector(".sg-activity-calendar")).toBeTruthy();
+  expect(container.querySelector('img[src="/branding/office-team-illustration.svg"]')?.getAttribute("alt")).toBe("");
  });
  it("opens a read-only example modal",()=>{
   render(<ActivityOverviewDemo onLog={vi.fn()}/>);

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 285" fill="none">
+<!-- Original decorative illustration: fictional adults working in a generic office. -->
+<path d="M30 273C20 131 124 25 280 20c172-6 285 75 310 253" fill="#F1DFD8"/>
+<rect x="243" y="37" width="187" height="106" rx="10" fill="#fff" stroke="#D7B4AA" stroke-width="4"/><path d="M336 38v104M244 91h186" stroke="#D7B4AA" stroke-width="4"/>
+<path d="M259 79l27-24 29 24M351 121l23-19 38 19" stroke="#E6BC67" stroke-width="5" stroke-linecap="round"/>
+<!-- Seated adult at laptop -->
+<path d="M79 250v-68q2-38 42-41h37q40 0 48 39l10 70" fill="#B74140"/><circle cx="141" cy="105" r="30" fill="#9B6044"/>
+<path d="M111 104q-8-37 29-39 36 0 36 32l-13 8-4-16-33 4-7 17z" fill="#332A2A"/>
+<path d="M129 141v-12h24v14" fill="#9B6044"/><path d="M104 191l30 25h48m13-31-20 22 31 9" stroke="#9B6044" stroke-width="14" stroke-linecap="round"/>
+<!-- Standing adult holding papers -->
+<path d="M444 253v-93q0-34 34-40h33q35 5 40 40l10 93" fill="#E2B653"/><circle cx="493" cy="89" r="28" fill="#7D4937"/>
+<path d="M465 88q-5-38 29-38 33 0 32 32l-13 9-3-17-32 4-7 16z" fill="#2E2929"/>
+<path d="M480 121v-10h25v12" fill="#7D4937"/><path d="M461 167l-31 31m111-32-27 37" stroke="#7D4937" stroke-width="13" stroke-linecap="round"/>
+<rect x="430" y="157" width="70" height="49" rx="4" transform="rotate(-10 430 157)" fill="#fff" stroke="#9B7770" stroke-width="2"/>
+<path d="M440 169l41-7m-39 16 35-6" stroke="#D7B4AA" stroke-width="3" stroke-linecap="round"/>
+<!-- Shared work surface and equipment -->
+<rect x="46" y="219" width="531" height="17" rx="7" fill="#806A65"/><path d="M72 236v41m475-41v41" stroke="#806A65" stroke-width="9" stroke-linecap="round"/>
+<path d="M197 162h88l13 57h-88z" fill="#4C5359"/><rect x="195" y="216" width="119" height="5" rx="2" fill="#4C5359"/><circle cx="246" cy="190" r="5" fill="#E5E7EB"/>
+<rect x="333" y="198" width="70" height="6" rx="2" fill="#C05454"/><rect x="329" y="204" width="80" height="7" rx="2" fill="#fff"/><rect x="338" y="211" width="73" height="7" rx="2" fill="#D5A64C"/>
+<path d="M36 215v-45m0 17q-26-2-26-25 26-1 26 25m0-6q23-25 37-10-9 21-37 18" stroke="#798C75" stroke-width="5" stroke-linecap="round"/><path d="M20 203h31l-5 16H25z" fill="#B74140"/>
+</svg>

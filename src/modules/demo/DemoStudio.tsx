@@ -42,11 +42,12 @@ const navigation: {key:Section;label:string;icon:LucideIcon}[] = [
 const panel = "rounded-xl border border-slate-200 bg-white shadow-sm";
 const statusClass = (value:string) => ["Activo","Pago","Concluído"].includes(value) ? "bg-emerald-50 text-emerald-800" : ["Em análise","Em atraso","Submetido","Agendado"].includes(value) ? "bg-amber-50 text-amber-900" : "bg-slate-100 text-slate-700";
 
-const DEMO_LOCK_DELAY = 5 * 60 * 1000;
+const DEMO_LOCK_DELAY = 50 * 1000;
+const DEMO_UNLOCK_PASSWORD = "OJM2026";
 
 function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [pin, setPin] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -57,11 +58,11 @@ function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: (
 
   function unlock(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pin === "1234") {
+    if (password === DEMO_UNLOCK_PASSWORD) {
       onUnlock();
     } else {
       setError(true);
-      setPin("");
+      setPassword("");
     }
   }
 
@@ -79,13 +80,13 @@ function DemoLockScreen({ onUnlock, onExit }: { onUnlock: () => void; onExit?: (
           <p className="mt-4 text-xs font-bold uppercase tracking-widest text-red-300">SG-OJM · Demonstração</p>
           <div className="mx-auto mt-7 grid size-14 place-items-center rounded-2xl border border-white/15 bg-white/10"><LockKeyhole size={26} aria-hidden="true" /></div>
           <h1 id="sg-lock-title" className="mt-4 text-2xl font-bold">Sessão bloqueada</h1>
-          <p id="sg-lock-description" className="mt-2 text-sm leading-relaxed text-slate-300">Introduza o PIN de teste para continuar exactamente onde ficou.</p>
+          <p id="sg-lock-description" className="mt-2 text-sm leading-relaxed text-slate-300">Introduza a palavra-passe de teste para continuar exactamente onde ficou.</p>
           <form className="mt-6 space-y-3" onSubmit={unlock}>
-            <label htmlFor="sg-lock-pin" className="block text-left text-sm font-medium">PIN de demonstração</label>
-            <input id="sg-lock-pin" type="password" inputMode="numeric" autoComplete="off" maxLength={4} required value={pin} onChange={event => { setPin(event.target.value.replace(/[^0-9]/g, "")); setError(false); }} aria-invalid={error} aria-describedby="sg-lock-hint" className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-xl tracking-[0.4em] text-white outline-none focus:ring-2 focus:ring-red-400" />
-            {error && <p role="alert" className="text-sm text-red-300">PIN incorrecto. Tente novamente.</p>}
-            <button type="submit" className="w-full rounded-xl bg-red-700 px-4 py-3 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={pin.length !== 4}>Desbloquear</button>
-            <p id="sg-lock-hint" className="text-xs leading-relaxed text-slate-300">PIN de teste: 1234. Este bloqueio é apenas demonstrativo; não utilize dados ou credenciais reais.</p>
+            <label htmlFor="sg-lock-password" className="block text-left text-sm font-medium">Palavra-passe de demonstração</label>
+            <input id="sg-lock-password" type="password" autoComplete="off" required value={password} onChange={event => { setPassword(event.target.value); setError(false); }} aria-invalid={error} aria-describedby="sg-lock-hint" className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-center text-base text-white outline-none focus:ring-2 focus:ring-red-400" />
+            {error && <p role="alert" className="text-sm text-red-300">Palavra-passe incorrecta. Tente novamente.</p>}
+            <button type="submit" className="w-full rounded-xl bg-red-700 px-4 py-3 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={!password}>Desbloquear</button>
+            <p id="sg-lock-hint" className="text-xs leading-relaxed text-slate-300">Palavra-passe de teste: OJM2026. Este bloqueio é apenas demonstrativo; não utilize dados ou credenciais reais.</p>
           </form>
           {onExit && <button type="button" onClick={onExit} className="mt-5 rounded-lg px-3 py-2 text-sm text-slate-300 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-white">Terminar sessão de demonstração</button>}
         </section>

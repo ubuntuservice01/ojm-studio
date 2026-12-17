@@ -8,6 +8,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "SG-OJM | Iniciar sessão — Lichinga" },
       { name: "description", content: "Sistema de Gestão SG-OJM — ambiente de demonstração." },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: Index,

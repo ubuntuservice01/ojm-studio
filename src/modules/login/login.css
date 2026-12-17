@@ -127,3 +127,11 @@
   .sg-login-footer {font-size:11px;}
 }
 @media(prefers-reduced-motion:reduce){.sg-login *{transition:none!important;}}
+
+/* Keep unavailable authentication controls visibly inactive. */
+.sg-login-field:has(input:disabled){opacity:.65;cursor:not-allowed;}
+.sg-login button:disabled{opacity:.5;cursor:not-allowed;}
+.sg-login-consent{display:flex;align-items:flex-start;gap:8px;font-size:clamp(12px,1.05cqw,16px);line-height:1.4;color:#334155;}
+.sg-login-consent input{appearance:auto;accent-color:#086421;flex-shrink:0;width:16px;height:16px;margin-top:2px;}
+.sg-login-note{font-size:clamp(11px,1.0cqw,14px);padding:8px;}
+@media(min-width:901px){.sg-login-card{aspect-ratio:auto;}.sg-login-hero{aspect-ratio:auto;align-self:stretch;min-height:100%;}}

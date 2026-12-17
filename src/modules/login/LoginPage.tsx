@@ -1,14 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { Eye, EyeOff, LockKeyhole, LogIn, Rocket, ShieldCheck, UserRound } from "lucide-react";
+import { LockKeyhole, LogIn, Rocket, ShieldCheck, UserRound } from "lucide-react";
 import "./login.css";
 
 export function LoginPage({ onDemo }: { onDemo: () => void }) {
-  const [showPassword, setShowPassword] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.currentTarget.reset();
-    setShowPassword(false);
     setNotice("A autenticação real ainda não está configurada. Utilize o Login de Desenvolvimento apenas com dados fictícios.");
   }
   return (
@@ -26,22 +25,23 @@ export function LoginPage({ onDemo }: { onDemo: () => void }) {
             <label className="sg-login-field">
               <UserRound className="sg-login-icon" aria-hidden="true" fill="currentColor"/>
               <span className="sr-only">Utilizador</span>
-              <input placeholder="Utilizador" autoComplete="off" required/>
+              <input placeholder="Utilizador" autoComplete="off" disabled/>
             </label>
             <label className="sg-login-field">
               <LockKeyhole className="sg-login-icon" aria-hidden="true"/>
               <span className="sr-only">Palavra-passe</span>
-              <input placeholder="Palavra-passe" type={showPassword?"text":"password"} autoComplete="off" required/>
-              <button type="button" className="sg-login-eye" aria-label={showPassword?"Ocultar palavra-passe":"Mostrar palavra-passe"} aria-pressed={showPassword} onClick={()=>setShowPassword(v=>!v)}>{showPassword?<Eye size={25}/>:<EyeOff size={25}/>}</button>
+              <input placeholder="Palavra-passe" type="password" autoComplete="off" disabled/>
             </label>
             <div className="sg-login-options">
-              <label><input type="checkbox"/> Lembrar-me</label>
+              <label><input type="checkbox" disabled/> Lembrar-me</label>
               <button className="sg-login-link" type="button" onClick={()=>setNotice("A recuperação da palavra-passe será disponibilizada quando a autenticação segura estiver configurada.")}>Esqueceu a palavra-passe?</button>
             </div>
-            <button className="sg-login-submit" type="submit"><LogIn size={30}/> Entrar</button>
+            <button className="sg-login-submit" type="submit" disabled><LogIn size={30}/> Entrar</button>
+            <p className="sg-login-note">Ambiente de demonstração. Não introduza credenciais ou dados pessoais reais. A autenticação encontra-se desactivada.</p>
             {notice&&<p className="sg-login-note" role="status">{notice}</p>}
             <div className="sg-login-or">OU</div>
-            <button type="button" className="sg-login-dev" onClick={onDemo}>
+            <label className="sg-login-consent"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Confirmo que utilizarei apenas exemplos fictícios.</label>
+            <button type="button" className="sg-login-dev" disabled={!confirmed} onClick={()=>{if(confirmed)onDemo();}}>
               <Rocket size={36} color="#0068d9" aria-hidden="true"/>
               <span>Login de Desenvolvimento<small>(Apenas para ambiente de testes)</small></span>
             </button>

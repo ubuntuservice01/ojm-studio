@@ -1,0 +1,3 @@
+# Remodelação de Registos — demonstração
+
+Plano: painel inicial com cinco indicadores filtráveis e tabela de referências inventadas; configuração existente em vista separada; revisão local de modelos com observações predefinidas e estados simulados. Novo registo fictício abre janela horizontal central de cinco passos com fundo desfocado. BI, certificados e outros documentos são apenas cartões ilustrativos sem carregamento. A conclusão do assistente não cria membros. Não há recolha, contacto, publicação, admissão, ligação entre pedidos e membros ou persistência. Os exemplos da fila reiniciam ao sair do módulo; edição dos registos fictícios já existentes mantém-se. Sem alterações ao Supabase. Confirmar CI e visual desktop/mobile.

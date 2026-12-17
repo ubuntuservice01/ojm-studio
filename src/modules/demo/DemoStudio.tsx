@@ -17,7 +17,7 @@ import { ProcessDemo, ActivityDemo, OfflinePreview } from "./PhaseTwoDemo";
 import { initialProcesses } from "./phase-two-demo";
 import { FinanceDemo, ArchiveDemo, CommunicationPreview, PhaseThreeOverview } from "./PhaseThreeDemo";
 import { InstitutionalSamples } from "./InstitutionalSamples";
-import { RegistrationLayoutDemo } from "./RegistrationLayoutDemo";
+import { RegistrationDashboardDemo } from "./RegistrationDashboardDemo";
 import { PhaseOnePreview } from "./PhaseOnePreview";
 import {AggregateExportDialog} from "./AggregateExportDialog";
 import { ReportPreview, LocalAudit } from "./ReportPreview";
@@ -91,7 +91,7 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
       <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:px-6 sm:py-4">
         {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div><div className="flex flex-wrap gap-2">{(active==="membros"||active==="relatorios")&&<AggregateExportDialog onLog={log}/>}<Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button></div></div>}
         {active==="membros"&&<><PhaseOnePreview onLog={log}/><InstitutionalSamples kind="ficha" onLog={log}/></>}
-        {active==="registos"&&<RegistrationLayoutDemo/>}
+        {active==="registos"&&<RegistrationDashboardDemo/>}
         {active==="relatorios"&&<ReportPreview onLog={log}/>}
         {active==="administracao"&&<LocalAudit events={events}/>}
         {active==="processos"&&<ProcessDemo items={processes} onChange={setProcesses} onLog={log}/>}

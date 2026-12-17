@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowLeft, ChevronRight, Network, Users, Pencil, Trash2, Plus, ArrowUpDown, ChevronLeft } from "lucide-react";
+import { ArrowLeft, ChevronRight, Network, Users, Pencil, Trash2, ArrowUpDown, ChevronLeft } from "lucide-react";
+import { NewRecordPreview } from "./NewRecordPreview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { type DemoRow, type DemoUnit } from "./demo-data";
@@ -55,12 +56,7 @@ export function DistrictBrowser({units,members,onChange,districtId,initialLevel,
     onChange(members.some(r=>r.id===next.id)?members.map(r=>r.id===next.id?next:r):[...members,next]);
     setEditing(null);setNotice("Registo fictício guardado.");
   };
-  const add=()=>{
-    const possible=unit?cells.filter(c=>membersInScope([{id:"",title:"",detail:"",date:"",status:"",unitId:c.id}],unit.id).length>0):cells;
-    const cell=possible[0];if(!cell)return;
-    const id="M-DEMO-"+crypto.randomUUID().slice(0,8);
-    setEditing({id,title:"Membro de teste "+id.slice(-8),detail:cell.name,unitId:cell.id,date:"16/12/2026",status:"Activo",gender:"Mulher"});
-  };
+
   return <div className="space-y-4">
     {!allMembers&&<section className="rounded-lg border bg-background p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center gap-2">{districtLevels.map(l=><Button key={l} size="sm" variant={level===l?"default":"outline"} onClick={()=>{setLevel(l);open(null);}}>{districtLabels[l]} · {units.filter(u=>u.level===l).length}</Button>)}</div>
@@ -70,7 +66,7 @@ export function DistrictBrowser({units,members,onChange,districtId,initialLevel,
       {visibleUnits.length===0&&<p className="py-4 text-sm text-muted-foreground">{unit?.level==="Célula"?"Último nível da estrutura.":"Nenhuma unidade neste nível."}</p>}
     </section>}
     {showMembers&&<section className="rounded-lg border bg-background">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b p-4"><div><h2 className="flex items-center gap-2 font-semibold"><Users size={19}/> Membros {unit?"da unidade":"do distrito"}</h2><p className="text-xs text-muted-foreground">{scoped.length} registos de teste, incluindo unidades subordinadas</p></div><Button onClick={add} disabled={cells.length===0}><Plus size={16}/> Novo registo fictício</Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b p-4"><div><h2 className="flex items-center gap-2 font-semibold"><Users size={19}/> Membros {unit?"da unidade":"do distrito"}</h2><p className="text-xs text-muted-foreground">{scoped.length} registos de teste, incluindo unidades subordinadas</p></div><NewRecordPreview/></div>
       <MemberFilterToolbar query={query} onQuery={v=>{setQuery(v);setPage(1);}} filters={filters} onFilters={v=>{setFilters(v);setPage(1);}} areas={areas} columns={columns} onColumns={setColumns} total={scoped.length} matched={filtered.length} onReset={reset}/>
       {notice&&<p role="status" className="px-4 pb-3 text-sm text-emerald-700">{notice}</p>}
       {editing&&<div className="mx-4 mb-4 space-y-3 rounded-lg border bg-muted/30 p-4"><h3 className="font-semibold">Editar ficha fictícia · {editing.id}</h3><p className="text-sm text-muted-foreground">Identificador de teste: {editing.title}</p><div className="grid gap-3 sm:grid-cols-3"><label className="space-y-1 text-sm">Sexo<select className="block h-10 w-full rounded-md border bg-background px-2" value={editing.gender??""} onChange={e=>{const v=e.target.value;setEditing({...editing,gender:v==="Homem"?"Homem":"Mulher"});}}><option value="Mulher">Mulher</option><option value="Homem">Homem</option></select></label><label className="space-y-1 text-sm">Situação<select className="block h-10 w-full rounded-md border bg-background px-2" value={editing.status} onChange={e=>setEditing({...editing,status:e.target.value})}>{states.map(s=><option key={s}>{s}</option>)}</select></label><label className="space-y-1 text-sm">Célula<select className="block h-10 w-full rounded-md border bg-background px-2" value={editing.unitId} onChange={e=>setEditing({...editing,unitId:e.target.value})}>{cells.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label></div><div className="flex gap-2"><Button onClick={save}>Guardar</Button><Button variant="outline" onClick={()=>setEditing(null)}>Cancelar</Button></div></div>}

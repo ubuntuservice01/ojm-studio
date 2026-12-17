@@ -1,10 +1,9 @@
-# Norma documental — SG-OJM
+# Norma documental — SG-OJM (revisão 2)
+Modelos exclusivamente fictícios, marcados no topo como DEMONSTRAÇÃO — SEM VALIDADE OFICIAL. A referência governamental é uma maquete, não prova de autorização ou emissão oficial.
 
-Modelo institucional inspirado na APA 7 (https://apastyle.apa.org/style-grammar-guidelines/tables-figures/index). Trata-se de uma adaptação administrativa, não de conformidade integral de artigo académico.
-- A4, margens de 25,4 mm, Times New Roman 12 pt, alinhamento legível.
-- Tabelas numeradas, título em itálico, cabeçalhos claros, linhas horizontais essenciais, sem grelha vertical; notas explicativas abaixo.
-- Cabeçalho com emblema institucional, rodapé com faixas vermelha, amarela e verde, identificação SG-OJM, Ubuntu Service, Limitada, data e página.
-- HTML autónomo com logótipo incorporado; impressão e PDF via diálogo do navegador.
-- Modelo Excel SpreadsheetML (.xml), sem macros: título, notas, estilos, rodapé, número de página e cores nas células. Não incorpora imagem; não é .xlsx. O CSV permanece um formato de dados simples sem formatação.
-- Modelos fixos e fictícios; não exportam fichas ou dados reais, não acedem à base de dados, não aceitam parâmetros de membros.
-- A norma constitui referência para futuros modelos. Os outros módulos e o certificado existente não são automaticamente convertidos. Verificar visualmente impressão, margens, logo, compatibilidade com Excel e paginação antes de utilização.
+- A4 vertical/horizontal, margem 25,4 mm, Times New Roman 12 pt, título 14 pt. Cabeçalho central com República de Moçambique, Governo da Província de Niassa, Distrito de demonstração (fictício), Organização da Juventude Moçambicana. Emblemas de 25 mm: images.png (emblema nacional verificado visualmente) e OJM_Emblem.svg.webp.
+- Tabelas numeradas, título em itálico, borda externa 1 pt, grelha completa 0,5 pt, cabeçalho cinzento claro, números à direita, total geral no resumo financeiro; cabeçalhos repetidos e linhas protegidas de cortes na impressão. Adaptação institucional deliberada da APA 7, não conformidade integral.
+- Assinatura manual: linha, 25 mm livres, nome fictício automaticamente preenchido e perfil de demonstração, bloco acima do rodapé.
+- Rodapé 8 pt, faixa tricolor 1 mm, autor, data/hora CAT e Ubuntu Service, Limitada. HTML/PDF via navegador; indicação de modelo de uma página, paginação física depende do navegador. Não há mecanismo geral de numeração de páginas HTML.
+- Excel XML: grelha completa, cabeçalho textual, assinatura e rodapé; não suporta emblemas embutidos neste formato. Não é XLSX. CSV e certificado de mérito anterior não abrangidos.
+- Aplica-se aos seis modelos fixos existentes: ficha, relatório agregado, recibo, resumo financeiro, acta, ofício. Sem dados reais, autorização, armazenamento ou geração de documentos oficiais. Verificar impressão e paginação real em A4 e compatibilidade Excel; emissão de documentos oficiais pressupõe autorização institucional.

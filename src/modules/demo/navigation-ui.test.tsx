@@ -1,4 +1,4 @@
-import {render,screen,fireEvent,cleanup} from "@testing-library/react";
+import {render,screen,fireEvent,cleanup,within} from "@testing-library/react";
 import {describe,it,expect,vi,afterEach} from "vitest";
 import {LayoutDashboard,FileText,Settings} from "lucide-react";
 import {FloatingNavigation, type NavigationItem} from "./FloatingNavigation";
@@ -36,8 +36,9 @@ describe("demo navigation interactions",()=>{
   fireEvent.keyDown(window,{key:"k",ctrlKey:true});
   const input=screen.getByRole("textbox",{name:"Pesquisar módulos"});
   fireEvent.change(input,{target:{value:"administracao"}});
-  expect(screen.getByRole("button",{name:"Administração"})).toBeTruthy();
-  expect(screen.queryByRole("button",{name:"Visão geral"})).toBeNull();
+  const results=within(screen.getByLabelText("Resultados da pesquisa"));
+  expect(results.getByRole("button",{name:"Administração"})).toBeTruthy();
+  expect(results.queryByRole("button",{name:"Visão geral"})).toBeNull();
   fireEvent.keyDown(input,{key:"Enter"});
   expect(onNavigate).toHaveBeenCalledWith("administracao");
  });

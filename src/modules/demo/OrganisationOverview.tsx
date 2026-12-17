@@ -1,6 +1,7 @@
-import { ArrowUpRight, Users, UserRoundCheck, UserRound, Network, ChevronRight, Wallet, Clock3, CalendarDays } from "lucide-react";
+import { ArrowUpRight, Users, UserRoundCheck, Network, ChevronRight, Wallet, Clock3, CalendarDays } from "lucide-react";
 import { CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {FemaleSymbol,MaleSymbol} from "./SexSymbols";
 import { GenderDistributionChart } from "./GenderDistributionChart";
 import { DashboardCard } from "./DashboardCard";
 import { getOrganisationSummary } from "./organisation-summary";
@@ -14,8 +15,8 @@ export function OrganisationOverview({onNavigate,onOpenLevel,members,units}:{onN
   const cards=[
     {label:"Total de membros",value:d.total,caption:"Todos os registos",icon:Users,color:"bg-slate-100 text-slate-700"},
     {label:"Membros activos",value:d.active,caption:percent(d.active)+"% do total",icon:UserRoundCheck,color:"bg-emerald-50 text-emerald-700"},
-    {label:"Mulheres",value:d.women,caption:percent(d.women)+"% do total",icon:UserRound,color:"bg-violet-50 text-violet-700"},
-    {label:"Homens",value:d.men,caption:percent(d.men)+"% do total",icon:UserRound,color:"bg-blue-50 text-blue-700"},
+    {label:"Mulheres",value:d.women,caption:percent(d.women)+"% do total",icon:FemaleSymbol,color:"bg-violet-50 text-violet-700"},
+    {label:"Homens",value:d.men,caption:percent(d.men)+"% do total",icon:MaleSymbol,color:"bg-blue-50 text-blue-700"},
   ];
   return <>
     <DashboardCard className="col-span-12">

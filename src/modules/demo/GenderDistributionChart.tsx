@@ -1,11 +1,13 @@
 // Visualises the existing aggregate demonstration totals only.
+import {FemaleSymbol,MaleSymbol} from "./SexSymbols";
+import {UserRound} from "lucide-react";
 type Props={women:number;men:number;unspecified:number};
 export function GenderDistributionChart({women,men,unspecified}:Props){
  const total=women+men+unspecified;
  const groups=[
-  {name:"Mulheres",value:women,color:"#8b5cf6"},
-  {name:"Homens",value:men,color:"#3b82f6"},
-  {name:"Não indicado",value:unspecified,color:"#94a3b8"}
+  {name:"Mulheres",value:women,color:"#8b5cf6",icon:FemaleSymbol},
+  {name:"Homens",value:men,color:"#3b82f6",icon:MaleSymbol},
+  {name:"Não indicado",value:unspecified,color:"#94a3b8",icon:UserRound}
  ].filter((g,i)=>i<2||g.value>0);
  const fmt=new Intl.NumberFormat("pt-MZ",{maximumFractionDigits:1});
  const percent=(v:number)=>total?v/total*100:0;
@@ -22,7 +24,7 @@ export function GenderDistributionChart({women,men,unspecified}:Props){
    </svg>
    <div className="space-y-2">
     {groups.map(g=><div key={g.name} className="flex items-center justify-between gap-3 rounded-lg border bg-background px-3 py-2.5">
-      <div className="flex min-w-0 items-center gap-2"><span className="size-3 shrink-0 rounded-full" style={{backgroundColor:g.color}} aria-hidden="true"/><span className="text-sm font-medium">{g.name}</span></div>
+      <div className="flex min-w-0 items-center gap-2"><span className="grid size-8 shrink-0 place-items-center rounded-md" style={{color:g.color,backgroundColor:g.color+"18"}} aria-hidden="true"><g.icon size={19}/></span><span className="text-sm font-medium">{g.name}</span></div>
       <div className="flex items-baseline gap-3"><strong className="text-base tabular-nums">{fmt.format(g.value)}</strong><span className="min-w-[42px] text-right text-xs tabular-nums text-muted-foreground">{fmt.format(percent(g.value))}%</span></div>
     </div>)}
     {total===0&&<p className="text-xs text-muted-foreground">Sem registos na amostra.</p>}

@@ -24,7 +24,7 @@ export function GlobalSearch({items,onNavigate}:{items:NavigationItem[];onNaviga
  useEffect(()=>{list.current?.querySelector('[data-selected="true"]')?.scrollIntoView?.({block:"nearest"});},[selected]);
  return <Dialog open={open} onOpenChange={changeOpen}>
   <DialogTrigger asChild>
-   <button type="button" aria-label="Pesquisar no sistema" className="flex h-12 w-full min-w-0 items-center gap-3 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 text-left text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-500 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+   <button type="button" aria-label="Pesquisar no sistema" className="sg-header-search flex h-11 w-full min-w-0 items-center gap-3 rounded-full border border-slate-300 bg-white px-3.5 text-left text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-500 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
     <Search size={20} className="shrink-0 text-emerald-700"/><span className="flex-1 truncate">Pesquisar no sistema...</span><kbd className="hidden shrink-0 rounded border bg-white px-1.5 py-0.5 font-sans text-[11px] text-slate-500 md:inline">Ctrl K</kbd><SlidersHorizontal size={16} className="shrink-0 text-slate-500"/>
    </button>
   </DialogTrigger>

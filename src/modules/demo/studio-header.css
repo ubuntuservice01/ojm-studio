@@ -1,0 +1,59 @@
+/* Scoped to the demonstration shell; no global typography or dashboard palette changes. */
+.sg-studio-header {
+  background-color: #a90008;
+  background-image:
+    linear-gradient(151deg, transparent 48%, #ff3038 48.4%, #d8000b 55%, transparent 55.5%),
+    linear-gradient(151deg, transparent 34%, #71000899 34.2%, #71000822 54%, transparent 54.2%),
+    linear-gradient(105deg,#ce000a 0%,#a90008 42%,#740006 76%,#570005 100%);
+  border-color: #e92731;
+  box-shadow: 0 5px 18px #a9000824, inset 0 1px 0 #ffffff22;
+}
+.sg-studio-header .sg-header-control,
+.sg-studio-header .sg-header-notifications {
+  background: #ffffff0d;
+  border-color: #ffffff55;
+  color: #fff;
+  box-shadow: none;
+}
+.sg-studio-header .sg-header-control:hover,
+.sg-studio-header .sg-header-notifications:hover {
+  background: #ffffff24;
+  color: #fff;
+}
+.sg-studio-header .sg-header-search {
+  background: #fff;
+  border-color: #ffffff;
+  color: #334155;
+}
+.sg-studio-header .sg-header-search > svg:first-child { color: #c9000b; }
+.sg-studio-header .sg-header-search:hover { border-color: #fecaca; }
+.sg-studio-header .sg-header-exit {
+  background: #d8000c;
+  color: #fff;
+  border-color: #ffffff44;
+  box-shadow: none;
+}
+.sg-studio-header .sg-header-exit:hover { background: #f00012; color:#fff; }
+.sg-studio-header button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.sg-navigation-scroll {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .sg-navigation-scroll { scrollbar-width: auto; scrollbar-color: auto; }
+  .sg-navigation-scroll::-webkit-scrollbar { width: 8px; }
+  .sg-navigation-scroll::-webkit-scrollbar-track { background: transparent; border-radius: 999px; }
+  .sg-navigation-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+    border: 2px solid white;
+    background-clip: padding-box;
+  }
+  .sg-navigation-scroll::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+  .sg-navigation-scroll::-webkit-scrollbar-button { display: none; height: 0; }
+}
+@media(max-width: 480px) {
+ .sg-studio-header { gap: 8px; }
+ .sg-studio-header .sg-header-exit { padding-inline: 8px; }
+}

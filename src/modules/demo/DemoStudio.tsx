@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
+import "./studio-header.css";
+import { Home, LogOut, PanelLeftClose, PanelLeftOpen, Activity, Award, BarChart3, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, FileText, LayoutDashboard, Menu, Network, Search, Settings, Users, X, MessageSquare, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sections, demoUnits, type Section, type DemoRow } from "./demo-data";
@@ -65,10 +66,23 @@ export function DemoStudio({onExit}:{onExit?:()=>void}) {
     <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Saltar para o conteúdo</a>
     <FloatingNavigation items={navigation} active={active} district={district?.name??"Distrito"} mobile={mobile} collapsed={collapsed} onClose={()=>setMobile(false)} onCollapse={()=>setCollapsed(v=>!v)} onNavigate={go}/>
     <div className={"min-w-0 transition-[padding] duration-200 motion-reduce:transition-none "+(collapsed?"lg:pl-[5.5rem]":"lg:pl-[16.75rem]")}>
-      <header className="sticky top-3 z-20 mx-3 mt-3 flex min-h-[60px] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-slate-200/80 bg-white/95 px-3 py-2 shadow-md shadow-slate-900/5 backdrop-blur-md sm:mx-6 sm:px-5">
-        <div className="flex min-w-0 items-center gap-3"><Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menu" aria-expanded={mobile} aria-controls="sg-menu" onClick={()=>setMobile(true)}><Menu size={20}/></Button><div className="truncate text-sm font-semibold">SG-OJM <span className="mx-2 hidden text-slate-300 xl:inline">/</span><span className="hidden font-normal text-slate-500 xl:inline">{active==="painel"?"Visão geral":section?.title}</span></div></div>
-        <div className="order-3 w-full md:order-none md:w-auto md:min-w-0 md:max-w-xl md:flex-1"><GlobalSearch items={navigation} onNavigate={go}/></div>
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3"><NotificationCenter/>{onExit&&<Button variant="outline" size="sm" onClick={onExit}>Sair</Button>}<span className="hidden rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 sm:inline-flex">DEMO</span><div className="grid size-9 place-items-center rounded-full shadow-sm bg-emerald-100 text-xs font-bold text-emerald-900" aria-label="Utilizador de demonstração">DT</div></div>
+      <header className="sg-studio-header sticky top-3 z-20 mx-3 mt-3 flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl border px-3 py-2.5 text-white sm:mx-6 sm:px-5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Button variant="outline" size="icon" className="sg-header-control size-9 lg:hidden" aria-label="Abrir menu" aria-expanded={mobile} aria-controls="sg-menu" onClick={()=>setMobile(true)}><Menu size={19}/></Button>
+          <Button variant="outline" size="icon" className="sg-header-control hidden size-9 lg:inline-flex" aria-label={collapsed?"Expandir menu lateral":"Recolher menu lateral"} aria-expanded={!collapsed} aria-controls="sg-menu" onClick={()=>setCollapsed(v=>!v)}>{collapsed?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}</Button>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img src="/branding/OJM_Emblem.svg.webp" alt="OJM" className="h-10 w-10 shrink-0 object-contain"/>
+            <div className="min-w-0"><p className="text-base font-semibold leading-tight tracking-tight">SG-OJM</p><p className="max-w-[145px] truncate text-[11px] leading-snug text-white/85" title={district?.name}>{district?.name??"Distrito"}</p></div>
+          </div>
+          <div className="ml-1 hidden items-center gap-2 border-l border-white/25 pl-3 2xl:flex"><button type="button" className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-medium hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white" onClick={()=>go("painel")} aria-label="Ir para a visão geral"><Home size={16}/> SG-OJM</button><span className="max-w-[125px] truncate rounded-full bg-red-600 px-3 py-1.5 text-xs font-medium text-white">{active==="painel"?"Visão geral":section?.title}</span></div>
+        </div>
+        <div className="order-3 w-full min-w-0 md:order-none md:w-auto md:max-w-xl md:flex-1"><GlobalSearch items={navigation} onNavigate={go}/></div>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <NotificationCenter/>
+          <span className="hidden rounded-full bg-red-600/90 px-3 py-1.5 text-xs font-semibold text-white sm:inline-flex">DEMO</span>
+          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-xs font-bold text-slate-900 shadow-sm" aria-label="Utilizador de demonstração">DT</div>
+          {onExit&&<div className="border-l border-white/25 pl-2 sm:pl-3"><Button variant="outline" size="sm" className="sg-header-exit gap-1.5" onClick={onExit}><LogOut size={16}/> Sair</Button></div>}
+        </div>
       </header>
       <main id="conteudo" className="mx-auto max-w-[1440px] space-y-4 p-4 sm:px-6 sm:py-4">
         {active!=="painel"&&<div className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-emerald-700">{province?.name} · {district?.name}</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{section?.title??"Visão geral"}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section?.description??"Indicadores administrativos e estado dos registos de demonstração."}</p></div><div className="flex flex-wrap gap-2">{(active==="membros"||active==="relatorios")&&<AggregateExportDialog onLog={log}/>}<Button variant="outline" onClick={()=>go("painel")}>Voltar ao painel</Button></div></div>}

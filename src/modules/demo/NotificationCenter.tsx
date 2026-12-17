@@ -17,7 +17,7 @@ export function NotificationCenter(){
  const mark=(id:string)=>setRead(prev=>prev.includes(id)?prev:[...prev,id]);
  return <Popover>
   <PopoverTrigger asChild>
-   <Button variant="outline" size="icon" className="relative size-10 shrink-0 rounded-xl border-slate-200 bg-white shadow-sm hover:shadow-md" aria-label={"Notificações: "+unread+" não lidas"}>
+   <Button variant="outline" size="icon" className="sg-header-notifications relative size-10 shrink-0 rounded-xl border-slate-200 bg-white shadow-sm hover:shadow-md" aria-label={"Notificações: "+unread+" não lidas"}>
     <Bell size={19}/>{unread>0&&<span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full border-2 border-white bg-red-600 px-1 text-[10px] font-bold leading-4 text-white" aria-hidden="true">{unread}</span>}
    </Button>
   </PopoverTrigger>

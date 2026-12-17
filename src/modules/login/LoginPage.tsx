@@ -45,7 +45,7 @@ export function LoginPage({ onDemo }: { onDemo: () => void }) {
               <Rocket size={36} color="#0068d9" aria-hidden="true"/>
               <span>Login de Desenvolvimento<small>(Apenas para ambiente de testes)</small></span>
             </button>
-            <footer className="sg-login-footer"><ShieldCheck size={20} aria-hidden="true"/><span>SG-OJM © 2026 | Desenvolvido por <span className="sg-login-company">Ubuntu Service, Limitada</span></span></footer>
+            <footer className="sg-login-footer"><ShieldCheck size={20} aria-hidden="true"/><span>SG-OJM © 2026 | Desenvolvido por <a href="https://ubuntuservice.digital/" target="_blank" rel="noopener noreferrer" className="sg-login-company underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-red-700">Ubuntu Service, Limitada</a></span></footer>
           </form>
         </section>
       </div>

@@ -18,7 +18,9 @@ describe("internal form layout demonstration",()=>{
   expect(screen.getAllByAltText("Emblema OJM")).toHaveLength(2);
   expect(container.querySelector("form")).toBeNull();
   expect(container.querySelector("input:not([type=checkbox])")).toBeNull();
-  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getAllByRole("link")).toHaveLength(1);
+  expect(screen.getByRole("link",{name:"Ubuntu Service, Limitada"}).getAttribute("href")).toBe("https://ubuntuservice.digital/");
+  expect(screen.getByRole("link",{name:"Ubuntu Service, Limitada"}).getAttribute("rel")).toBe("noopener noreferrer");
   expect(screen.getByText("DEMONSTRAÇÃO — SEM RECOLHA DE DADOS")).toBeTruthy();
  });
  it("switches the preview size and restores its fixed settings",()=>{

@@ -47,7 +47,7 @@ export function RegistrationLayoutDemo(){
        </div>
       </div>
       <div className="px-4 pb-4"><p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-950">DEMONSTRAÇÃO — SEM RECOLHA DE DADOS</p></div>
-      <footer className="border-t bg-slate-950 px-4 py-4 text-center text-xs text-white"><p>SG-OJM · Ambiente de demonstração</p><p className="mt-1 text-white/80">Desenvolvido por <strong className="text-white">Ubuntu Service, Limitada</strong></p></footer>
+      <footer className="border-t bg-slate-950 px-4 py-4 text-center text-xs text-white"><p>SG-OJM · Ambiente de demonstração</p><p className="mt-1 text-white/80">Desenvolvido por <a href="https://ubuntuservice.digital/" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white">Ubuntu Service, Limitada</a></p></footer>
      </div>
     </div>
    </section>

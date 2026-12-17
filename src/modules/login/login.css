@@ -32,8 +32,8 @@
   background-image: url("/branding/Login%20SG-OJM%20Mo%C3%A7ambique%20Juvenil.png");
   background-repeat: no-repeat;
   /* Reference canvas: 1648 × 928. Crop x=42..952 and y=31..880. */
-  background-size: 181.099% 109.305%;
-  background-position: 5.691% 39.241%;
+  background-size: 180.98% 109.305%;
+  background-position: 5.695% 39.241%;
 }
 .sg-login-form-side {
   position: relative;
@@ -87,12 +87,19 @@
 .sg-login-submit {background:#d0000b;color:#fff;border:1px solid #d0000b;}
 .sg-login-submit:hover {background:#ab0008;}
 .sg-login-dev {background:white;border:1px solid #c9ced4;color:#102238;min-height:clamp(48px,4.6cqw,60px);}
-.sg-login-dev:hover {background:#f4f8ff;border-color:#0069db;}
+.sg-login-dev:not(:disabled) {
+  background:#eff6ff;
+  border-color:#8db7e9;
+  color:#163b65;
+  box-shadow:0 2px 7px #1d4e8910;
+}
+.sg-login-dev:not(:disabled):hover {background:#e2efff;border-color:#246ec3;}
+.sg-login-dev:not(:disabled) small {color:#435b75;}
 .sg-login-dev span {display:block;text-align:left;line-height:1.2;font-size:clamp(14px,1.25cqw,16px);}
 .sg-login-dev small {display:block;color:#59616d;font-size:clamp(11px,1.0cqw,13px);font-weight:400;}
 .sg-login-or {display:flex;align-items:center;gap:18px;font-size:clamp(12px,1.02cqw,16px);font-weight:600;margin:3px 0 0;}
 .sg-login-or:before,.sg-login-or:after {content:"";flex:1;height:1px;background:#d6d7da;}
-.sg-login-footer {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:clamp(11px,1.02cqw,16px);margin-top:clamp(8px,1.1cqw,14px);text-align:center;color:#102238;}
+.sg-login-footer {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:clamp(10px,.93cqw,12px);margin-top:clamp(8px,1.1cqw,14px);text-align:center;color:#102238;}
 .sg-login-company {color:#086421;font-weight:600;text-decoration:none;}
 .sg-login-note {font-size:13px;line-height:1.5;padding:12px;background:#fff5e6;border:1px solid #ffd69e;border-radius:10px;color:#74430a;}
 .sg-login button:focus-visible,.sg-login a:focus-visible {outline:2px solid #1168d4;outline-offset:3px;}
@@ -104,12 +111,14 @@
     position:absolute;
     top:0;
     left:0;
-    width:41%;
-    height:22%;
+    width:100%;
+    height:100%;
     background:url("/branding/Login%20SG-OJM%20Mo%C3%A7ambique%20Juvenil.png") no-repeat;
-    background-size:659.2% 496.257%;
-    background-position:68.0987% 4.1835%;
-    clip-path:polygon(0 0,100% 0,0 100%);
+    /* Match the hero's full-height source crop across the 58%/42% grid.
+       Only the decorative upper corner is visible. */
+    background-size:249.924% 109.305%;
+    background-position:96.358% 39.241%;
+    clip-path:polygon(0 0,41% 0,0 22%);
     pointer-events:none;
   }
   .sg-login-form {z-index:1;}

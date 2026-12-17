@@ -7,6 +7,7 @@ on:
       - 'src/**'
       - 'public/**'
       - 'scripts/check-print.ts'
+      - 'scripts/check-spreadsheet.ts'
       - 'package.json'
       - 'bun.lock'
       - '*config.*'
@@ -24,7 +25,7 @@ jobs:
   validate:
     name: Testes e compilação
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - name: Obter código
         uses: actions/checkout@v4
@@ -57,3 +58,11 @@ jobs:
             sudo apt-get install -y poppler-utils
           fi
           bun scripts/check-print.ts
+      - name: Validar compatibilidade de folha de cálculo
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: |
+          if ! command -v libreoffice >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libreoffice-calc
+          fi
+          bun scripts/check-spreadsheet.ts

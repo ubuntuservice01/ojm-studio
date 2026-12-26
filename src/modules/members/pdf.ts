@@ -78,15 +78,7 @@ export async function build(m: Case, p: Profile) {
   doc
     .setFontSize(11)
     .text("N.º " + m.numero + (m.draft ? " · RASCUNHO" : ""), 16, 73);
-  if (f.photo)
-    doc.addImage(
-      await picture(await getFile(m.id, f.photo, true)),
-      "JPEG",
-      175,
-      59,
-      17.5,
-      22.5,
-    );
+  const portrait = f.photo ? await picture(await getFile(m.id, f.photo, true)) : null;
   sections.forEach(([label], i) => {
     if (!allowed(i, p)) return;
     const body: string[][] = [];
@@ -101,16 +93,34 @@ export async function build(m: Case, p: Profile) {
     );
     if (i === 23)
       f.files.forEach((a) => body.push([a.type, a.side + " · " + a.name]));
+    const withPortrait = i === 1 && portrait !== null;
+    const tableRows = withPortrait ? body.map(([key, value], index) => {
+      if (index === 0) return [{content: key!, colSpan: 3}];
+      if (index === 1) return [key!, value!, {content: "", rowSpan: 6}];
+      if (index <= 6) return [key!, value!];
+      return [key!, {content: value!, colSpan: 2}];
+    }) : body;
     autoTable(doc, {
-      ...(i === 0 ? { startY: 85 } : {}),
+      ...(i === 0 ? { startY: 79 } : {}),
       pageBreak: "avoid",
       margin: { left: 16, right: 16, top: 19, bottom: 24 },
-      body,
+      body: tableRows,
       theme: "grid",
       rowPageBreak: "avoid",
       styles: { fontSize: 9, cellPadding: 2, overflow: "linebreak" },
-      columnStyles: { 0: { cellWidth: 70 } },
+      columnStyles: withPortrait
+        ? { 0: { cellWidth: 55 }, 1: { cellWidth: 84 }, 2: { cellWidth: 39 } }
+        : { 0: { cellWidth: 70 } },
+      didDrawCell: ({cell, column, row}) => {
+        if (!withPortrait || !portrait || column.index !== 2 || row.index !== 1) return;
+        const width = Math.min(35, cell.width - 4, (cell.height - 4) * 35 / 45);
+        const height = width * 45 / 35;
+        doc.addImage(portrait, "JPEG", cell.x + (cell.width - width) / 2,
+          cell.y + (cell.height - height) / 2, width, height);
+      },
       didParseCell: ({ cell, row }) => {
+        if (i === 1 && row.index === 1) cell.styles.fontStyle = "bold";
+        if (withPortrait && row.index >= 1 && row.index <= 6) cell.styles.minCellHeight = 8.2;
         if (
           sections.some(
             ([s], i) => body[row.index]?.[0] === (i ? i + ". " : "") + s,

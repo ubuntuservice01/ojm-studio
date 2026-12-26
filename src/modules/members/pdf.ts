@@ -10,7 +10,7 @@ import {
   type Case,
   type Profile,
 } from "./model";
-import { getFile, saveBlob } from "./api";
+import { api, getFile, saveBlob } from "./api";
 async function picture(blob: Blob, x = 0, y = 0, width = 1, height = 1) {
   const im = await createImageBitmap(blob);
   const c = document.createElement("canvas");
@@ -48,36 +48,42 @@ export async function build(m: Case, p: Profile) {
         : picture(b);
     }),
   );
-  doc.addImage(arms!, "JPEG", 99, 10, 12, 13);
-  doc.addImage(left!, "JPEG", 17, 26, 18, 20);
-  doc.addImage(right!, "JPEG", 174, 26, 18, 20);
+  doc.addImage(arms!, "JPEG", 99, 12, 12, 13);
+  doc.addImage(left!, "JPEG", 17, 32, 18, 20);
+  doc.addImage(right!, "JPEG", 174, 32, 18, 20);
   doc
     .setFont("times", "bold")
     .setFontSize(12)
-    .text("REPÚBLICA DE MOÇAMBIQUE", 105, 31, { align: "center" });
+    .text("REPÚBLICA DE MOÇAMBIQUE", 105, 35, { align: "center" });
   doc
     .setFont("times", "normal")
     .setFontSize(10)
     .text(
-      ["Organização da Juventude Moçambicana", "Distrito de " + m.distrito],
+      ["Província de Niassa", "Organização da Juventude Moçambicana", ...(p.nivel_emissao === "Nacional" ? ["Secretariado Nacional"] : p.nivel_emissao === "Provincial" ? ["Secretariado Provincial"] : ["Distrito de " + p.distrito])],
       105,
-      37,
+      40,
       { align: "center" },
     );
-  doc.setDrawColor(165, 22, 35).line(16, 49, 194, 49);
+  const issuer = p.nome_emissor || p.uid || "Utilizador autorizado";
+  const stamp = new Date().toLocaleString("pt-PT",{ timeZone:"Africa/Maputo",dateStyle:"short",timeStyle:"short" });
+  doc.setFont("times","bold").setFontSize(10)
+    .text("VISTO",168,11,{align:"center"})
+    .setFont("times","normal").text("O Secretário " + (p.nivel_emissao || "Distrital"),168,15.5,{align:"center"})
+    .setDrawColor(55).line(143,27,193,27);
+  doc.setDrawColor(165, 22, 35).line(16, 56, 194, 56);
   doc
     .setFont("times", "bold")
     .setFontSize(15)
-    .text("Processo Individual de Membro", 16, 60);
+    .text("Processo Individual de Membro", 16, 66);
   doc
     .setFontSize(11)
-    .text("N.º " + m.numero + (m.draft ? " · RASCUNHO" : ""), 16, 67);
+    .text("N.º " + m.numero + (m.draft ? " · RASCUNHO" : ""), 16, 73);
   if (f.photo)
     doc.addImage(
       await picture(await getFile(m.id, f.photo, true)),
       "JPEG",
       175,
-      52,
+      59,
       17.5,
       22.5,
     );
@@ -96,9 +102,9 @@ export async function build(m: Case, p: Profile) {
     if (i === 23)
       f.files.forEach((a) => body.push([a.type, a.side + " · " + a.name]));
     autoTable(doc, {
-      ...(i === 0 ? { startY: 78 } : {}),
+      ...(i === 0 ? { startY: 85 } : {}),
       pageBreak: "avoid",
-      margin: { left: 16, right: 16, top: 19, bottom: 19 },
+      margin: { left: 16, right: 16, top: 19, bottom: 24 },
       body,
       theme: "grid",
       rowPageBreak: "avoid",
@@ -117,18 +123,30 @@ export async function build(m: Case, p: Profile) {
       },
     });
   });
+  let y = (doc as jsPDF & {lastAutoTable:{finalY:number}}).lastAutoTable.finalY + 10;
+  if (y + 36 > 273) { doc.addPage(); y=35; }
+  doc.setFont("times","normal").setFontSize(11).setTextColor(24).setDrawColor(55)
+    .text("O Responsável pela Emissão",105,y,{align:"center"})
+    .line(64,y+24,146,y+24).setFont("times","bold")
+    .text(issuer,105,y+29,{align:"center"})
+    .setFont("times","normal").setFontSize(10)
+    .text(p.perfil,105,y+34,{align:"center"});
   for (let i = 1; i <= doc.getNumberOfPages(); i++) {
     doc.setPage(i);
-    doc
-      .setFontSize(9)
+    doc.setFillColor(167,25,32).rect(16,276,59,1,"F")
+      .setFillColor(234,179,8).rect(75,276,60,1,"F")
+      .setFillColor(0,107,69).rect(135,276,59,1,"F");
+    doc.setFont("helvetica","normal")
+      .setFontSize(8)
       .setTextColor(80)
-      .text("Confidencial · OJM · Processo n.º " + m.numero, 16, 286)
+      .text("Gerado por: " + issuer + " · " + stamp + " (Maputo)",16,281.5)
+      .text("SG-OJM · Ubuntu Service, Limitada · Confidencial · Processo n.º " + m.numero, 16, 286)
       .text(i + " / " + doc.getNumberOfPages(), 193, 286, { align: "right" });
   }
   return doc.output("blob");
 }
-export async function output(m: Case, p: Profile, print: boolean) {
-  const b = await build(m, p);
+export async function output(m: Case, _p: Profile, print: boolean) {
+  const b = await build(m, await api<Profile>("perfil"));
   if (!print) return saveBlob(b, "Processo-" + m.numero + ".pdf");
   const frame = document.createElement("iframe");
   frame.style.cssText = "position:fixed;width:1px;height:1px;bottom:0;right:0";

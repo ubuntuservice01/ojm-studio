@@ -164,3 +164,6 @@
   animation: none !important;
   transition: none !important;
 }
+
+.sg-login-field:focus-within{outline:2px solid #ad1727;outline-offset:2px}
+@media(max-width:900px){.sg-login .sg-login-hero{display:none}.sg-login .sg-login-card{background:white;display:block;max-width:480px}.sg-login .sg-login-form-side{padding:26px 18px}.sg-login .sg-login-logo{width:100px}.sg-login-field input{font-size:16px}.sg-login .sg-login-link{min-height:40px}}

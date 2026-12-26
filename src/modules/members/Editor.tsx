@@ -1,4 +1,6 @@
-import { useState } from "react";
+import type { Unit } from "../live/data";
+import { office } from "./office";
+import { useState, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import {
   allowed,
@@ -59,6 +61,19 @@ export function Editor({
           values: { ...blank().values, district: profile.distrito },
         },
   });
+  const [units, setUnits] = useState<Unit[]>([]);
+  useEffect(() => {
+    void office<{ orgaos: Unit[] }>("listar")
+      .then((x) => setUnits(x.orgaos))
+      .catch(() => setError("Estrutura indisponível."));
+  }, []);
+  useEffect(() => {
+    const guard = (e: BeforeUnloadEvent) => {
+      if (isDirty) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", guard);
+    return () => window.removeEventListener("beforeunload", guard);
+  }, [isDirty]);
   const f = watch();
   const draft = !m || m.draft;
   const tabs = steps
@@ -104,10 +119,12 @@ export function Editor({
             { type, side, path, name: attachment.name },
           ];
       }
-      const next = await api<Case>(
-        "guardar",
-        pack(data, current, profile, asDraft),
-      );
+      const payload = pack(data, current, profile, asDraft);
+      const next = await api<Case>("guardar", payload).catch((e) => {
+        if (e.message.startsWith("Homónimo") && confirm(e.message))
+          return api<Case>("guardar", { ...payload, homonimo: "sim" });
+        throw e;
+      });
       setM(next);
       reset(unpack(next));
       setMessage("Guardado às " + new Date().toLocaleTimeString("pt-PT"));
@@ -145,6 +162,28 @@ export function Editor({
           <div className="grid gap-4 sm:grid-cols-2 my-4" key={index}>
             {fields(i).map(([k, label, t = "text"]) => {
               if (draft && k === "fees") return null;
+              if (k === "cell")
+                return (
+                  <label key={k}>
+                    Órgão de vínculo
+                    <select
+                      value={f.values["orgId"] ?? profile.orgao ?? ""}
+                      onChange={(e) =>
+                        setValue("values.orgId", e.target.value, {
+                          shouldDirty: true,
+                        })
+                      }
+                    >
+                      {units
+                        .filter((x) => x.ativo || x.id === f.values["orgId"])
+                        .map((x) => (
+                          <option key={x.id} value={x.id}>
+                            {x.nivel} · {x.nome}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                );
               const required = ["name", "birth", "sex"].includes(k);
               const path = key + "." + (repeat ? index + "." : "") + k;
               return (
@@ -198,6 +237,7 @@ export function Editor({
                           <input
                             {...field}
                             value={v}
+                            readOnly={k === "district"}
                             type={t}
                             aria-required={required}
                             step="any"
@@ -228,7 +268,7 @@ export function Editor({
     );
   }
   return (
-    <div className="space-y-4">
+    <div data-dirty={isDirty ? "yes" : "no"} className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => {

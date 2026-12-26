@@ -14,9 +14,10 @@ export function protectDemoResponse(response:Response):Response{
  }
  if(isHtml){
   headers.set("X-Robots-Tag","noindex, nofollow");
-  headers.set("Permissions-Policy","camera=(), microphone=(), geolocation=()");
+  headers.set("Permissions-Policy","camera=(self), microphone=(), geolocation=()");
  }
  // Do not change the application's framing policy: Lovable's editor uses a preview iframe.
  // CSP, frame-ancestors and HSTS require validation against the actual hosting environment.
  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
 }
+

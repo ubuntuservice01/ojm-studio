@@ -12,6 +12,11 @@ const levels = [
   "Célula",
 ];
 type Unit = {
+  contacto?: string;
+  codigo?: string;
+  inicio?: string;
+  fim?: string;
+  ativo?: boolean;
   id: string;
   superior: string | null;
   nome: string;
@@ -97,6 +102,8 @@ export function Structure() {
             const f = new FormData(e.currentTarget);
             void run(edit.id ? "editar" : "criar", {
               ...edit,
+              ...Object.fromEntries(f),
+              ativo: f.has("ativo"),
               nome: String(f.get("nome")).trim(),
               secretario: String(f.get("secretario")).trim(),
             });
@@ -125,6 +132,36 @@ export function Structure() {
                 maxLength={80}
                 defaultValue={edit.secretario ?? ""}
               />
+            </label>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label>
+              Código
+              <input name="codigo" defaultValue={edit.codigo ?? ""} />
+            </label>
+            <label>
+              Contacto
+              <input name="contacto" defaultValue={edit.contacto ?? ""} />
+            </label>
+            <label>
+              Início do mandato
+              <input
+                type="date"
+                name="inicio"
+                defaultValue={edit.inicio ?? ""}
+              />
+            </label>
+            <label>
+              Fim do mandato
+              <input type="date" name="fim" defaultValue={edit.fim ?? ""} />
+            </label>
+            <label>
+              <input
+                name="ativo"
+                type="checkbox"
+                defaultChecked={edit.ativo !== false}
+              />{" "}
+              Órgão activo
             </label>
           </div>
           <div className="flex gap-2">
@@ -161,6 +198,10 @@ export function Structure() {
                   </p>
                   <h2>{x.nome}</h2>
                   {x.secretario || "Sem secretário"}
+                  <p>
+                    {x.codigo} {x.contacto} {x.inicio} {x.fim}{" "}
+                    {x.ativo === false ? "Inactivo" : ""}
+                  </p>
                 </div>
                 {data.editar && (
                   <fieldset

@@ -1,37 +1,44 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { DemoStudio } from "@/modules/demo/DemoStudio";
 import { LoginPage } from "@/modules/login/LoginPage";
 import { db } from "@/modules/members/api";
 import type { Profile } from "@/modules/members/model";
-import type { PreviewAccount } from "@/modules/login/account-auth";
-
+const Studio = lazy(() => import("@/modules/live/Studio"));
+const Public = lazy(() => import("@/modules/live/Public"));
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SG-OJM | Iniciar sessão — Lichinga" },
-      { name: "description", content: "Sistema de Gestão SG-OJM — ambiente de demonstração." },
-      { name: "robots", content: "noindex, nofollow" },
+      { title: "SG-OJM | Gestão de membros" },
+      { name: "robots", content: "noindex,nofollow" },
     ],
   }),
   component: Index,
 });
-
-const Members = lazy(() => import("@/modules/members/Members"));
-
 function Index() {
-  const [account, setAccount] = useState<(PreviewAccount & {profile: Profile}) | null>(null);
+  const [profile, set] = useState<Profile | null>(null),
+    [params, query] = useState<URLSearchParams>();
   useEffect(() => {
-    const {data} = db.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_OUT") setAccount(null);
-      else if (session) setAccount(current => current?.id === session.user.id ? current : null);
+    query(new URLSearchParams(location.search));
+    const { data } = db.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") set(null);
+      else if (session) set((p) => (p?.uid === session.user.id ? p : null));
     });
     return () => data.subscription.unsubscribe();
   }, []);
-  if (!account) return <LoginPage onAccount={setAccount}/>;
-  return <DemoStudio account={account} districtName={account.profile.distrito}
-    onExit={() => {setAccount(null); void db.auth.signOut({scope:"local"});}}
-    memberPanel={<Suspense fallback={<p className="p-6">A abrir processos…</p>}>
-      <Members profile={account.profile}/>
-    </Suspense>}/>;
+  function exit() {
+    set(null);
+    void db.auth.signOut({ scope: "local" });
+  }
+  const code = params?.get("verificar") || params?.get("inscricao");
+  return (
+    <Suspense fallback={<p className="p-6">A carregar…</p>}>
+      {code ? (
+        <Public verify={!!params?.has("verificar")} code={code} />
+      ) : profile ? (
+        <Studio profile={profile} exit={exit} />
+      ) : (
+        <LoginPage onAccount={(a) => set(a.profile)} />
+      )}
+    </Suspense>
+  );
 }

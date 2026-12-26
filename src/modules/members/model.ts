@@ -26,12 +26,12 @@ export type Profile = {
   uid?: string;
   nome_emissor?: string | null;
   nivel_emissao?: "Distrital" | "Provincial" | "Nacional";
-  perfil: "administrador" | "secretário" | "consulta";
+  orgao?: string; perfil: "administrador" | "secretário" | "consulta" | "financeiro" | "superadministrador";
   distrito: string;
   saude: boolean;
   disciplina: boolean;
 };
-export type Case = {
+export type Case = { arquivado?: boolean; unidade?: string;
   distrito: string;
   id: string;
   numero: number;
@@ -48,7 +48,7 @@ export type Case = {
   events: { actor: string; evento: string; instante: string }[];
 };
 export type Hit = Pick<Case, "id" | "numero" | "draft"> &
-  Row & { photo?: string };
+  Row & { photo?: string;status?:string;position?:string;fees?:string };
 export const blank = (): FormDataPIM => ({
   values: { opening: new Date().toISOString().slice(0, 10), status: "Activo" },
   rows: {},
@@ -261,3 +261,4 @@ export function incomplete(files: Attachment[]) {
       : [],
   );
 }
+

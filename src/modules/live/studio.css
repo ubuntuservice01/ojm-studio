@@ -1,0 +1,247 @@
+.sg-live {
+  --red: #b70b20;
+  --side: 238px;
+  min-height: 100dvh;
+  background: #f4f6f9;
+  color: #182235;
+  font-size: 14px;
+}
+.sg-live aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--side);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-right: 1px solid #e1e7ef;
+  background: white;
+  z-index: 40;
+  padding: 16px 12px;
+}
+.sg-brand,
+.sg-live nav button,
+.sg-collapse,
+.sg-live header,
+.sg-live header button,
+.sg-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sg-brand {
+  padding: 4px 8px 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.sg-brand img {
+  width: 40px;
+}
+.sg-brand div {
+  flex: 1;
+}
+.sg-brand strong {
+  font-size: 18px;
+}
+.sg-live small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.sg-live button {
+  cursor: pointer;
+}
+.sg-live aside nav {
+  overflow: auto;
+  flex: 1;
+}
+.sg-live aside button {
+  padding: 10px 12px;
+  min-height: 43px;
+  color: #415269;
+  font-weight: 500;
+}
+.sg-live aside nav button {
+  width: 100%;
+  border-radius: 9px;
+  margin-bottom: 3px;
+}
+.sg-live aside button:hover {
+  background: #f4f6f8;
+}
+.sg-live aside button[aria-current] {
+  font-weight: 700;
+  background: #fff0f1;
+  color: var(--red);
+}
+.sg-body {
+  margin-left: var(--side);
+}
+.sg-live header {
+  min-height: 68px;
+  padding: 12px clamp(14px, 3vw, 40px);
+  background: linear-gradient(115deg, #ce0b20, #920514);
+  color: white;
+  justify-content: space-between;
+}
+.sg-live header button {
+  min-height: 38px;
+  justify-content: center;
+  min-width: 38px;
+  border-radius: 10px;
+}
+.sg-live header > button:hover {
+  background: #ffffff22;
+}
+.sg-live .sg-user {
+  text-align: left;
+}
+.sg-user span {
+  background: white;
+  color: #94101b;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  text-align: center;
+  line-height: 36px;
+}
+.sg-user div {
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sg-find {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  color: #667085;
+  margin: auto;
+  width: min(40%, 460px);
+  padding: 0 14px;
+}
+.sg-find input {
+  height: 40px;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  color: #1f2937;
+}
+.sg-results {
+  position: absolute;
+  top: 46px;
+  left: 0;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #12213426;
+  background: white;
+  padding: 8px;
+  z-index: 15;
+  max-height: 55vh;
+  overflow: auto;
+}
+.sg-results button {
+  width: 100%;
+  color: #1e293b;
+}
+.sg-results button:hover {
+  background: #fff1f2;
+}
+.sg-body main {
+  max-width: 1340px;
+  margin: auto;
+  padding: clamp(14px, 2.6vw, 38px);
+}
+.sg-metrics {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.sg-live .sg-metrics button {
+  display: grid;
+  gap: 7px;
+  padding: 17px;
+  text-align: left;
+  justify-content: stretch;
+  color: #475569;
+  border-radius: 14px;
+}
+.sg-metrics strong {
+  font-size: 22px;
+  color: #172033;
+  line-height: 1.2;
+}
+.sg-live .box p {
+  margin: 8px 0;
+}
+.sg-live .pim .pim {
+  font-size: inherit;
+}
+.sg-live button:focus-visible {
+  outline: 3px solid #efb233;
+  outline-offset: 2px;
+}
+@media (min-width: 1024px) {
+  .sg-small {
+    --side: 76px;
+  }
+  .sg-small aside span,
+  .sg-small .sg-brand div,
+  .sg-live header > button:first-child {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .sg-live aside {
+    display: none;
+  }
+  .sg-open aside {
+    display: flex;
+  }
+  .sg-body {
+    margin: 0;
+  }
+  .sg-shade {
+    position: fixed;
+    inset: 0;
+    background: #09152577;
+    z-index: 35;
+  }
+  .sg-user div {
+    display: none;
+  }
+  .sg-find input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .sg-live header {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px 12px 12px;
+  }
+  .sg-live header strong {
+    flex: 1;
+  }
+  .sg-find {
+    order: 6;
+    width: 100%;
+  }
+  .sg-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sg-live .sg-metrics button {
+    padding: 13px;
+    font-size: 13px;
+  }
+  .sg-metrics strong {
+    font-size: 18px;
+  }
+  .sg-live .pim button.hit {
+    flex-wrap: wrap;
+  }
+  .sg-live .pim button {
+    max-width: 100%;
+  }
+}

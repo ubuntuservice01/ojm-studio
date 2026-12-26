@@ -1,5 +1,4 @@
-import { api } from "../members/api";
-import type { Profile } from "../members/model";
+import { issuingOffice } from "../members/office";
 import { useState } from "react";
 import { Download, FileText, Printer, Table2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,7 +16,8 @@ async function embeddedLogo(path:string,mime:string):Promise<string>{
 }
 async function renderDocument(kind:SampleDocument,options:ReportOptions){
  const [logo,frelimo,national]=await Promise.all([embeddedLogo("/branding/OJM_Emblem.svg.webp","image/webp"),embeddedLogo("/frelimo-01-scaled.png","image/png"),embeddedLogo("/branding/images.png","image/png")]);
- return sampleHtml(kind,logo,generated(),options,frelimo,national,(await api<Profile>("perfil")).nivel_emissao);
+ const office=await issuingOffice();
+ return sampleHtml(kind,logo,generated(),options,frelimo,national,office.nivel_emissao,office.secretario??"");
 }
 function download(content:string,mime:string,name:string){
  const url=URL.createObjectURL(new Blob([content],{type:mime}));

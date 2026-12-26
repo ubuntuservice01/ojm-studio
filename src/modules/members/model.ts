@@ -21,6 +21,8 @@ export type FormDataPIM = {
   files: Attachment[];
 };
 export type Profile = {
+  secretario?: string | null;
+  provincia?: string;
   uid?: string;
   nome_emissor?: string | null;
   nivel_emissao?: "Distrital" | "Provincial" | "Nacional";

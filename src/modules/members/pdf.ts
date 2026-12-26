@@ -11,7 +11,8 @@ import {
   type Case,
   type Profile,
 } from "./model";
-import { api, getFile, saveBlob } from "./api";
+import { issuingOffice } from "./office";
+import { getFile, saveBlob } from "./api";
 async function picture(blob: Blob, x = 0, y = 0, width = 1, height = 1) {
   const im = await createImageBitmap(blob);
   const c = document.createElement("canvas");
@@ -60,7 +61,7 @@ export async function build(m: Case, p: Profile) {
     .setFont("times", "normal")
     .setFontSize(10)
     .text(
-      ["Província de Niassa", "Organização da Juventude Moçambicana", ...(p.nivel_emissao === "Nacional" ? ["Secretariado Nacional"] : p.nivel_emissao === "Provincial" ? ["Secretariado Provincial"] : ["Distrito de " + p.distrito])],
+      ["Província de " + (p.provincia || "Niassa"), "Organização da Juventude Moçambicana", ...(p.nivel_emissao === "Nacional" ? ["Secretariado Nacional"] : p.nivel_emissao === "Provincial" ? ["Secretariado Provincial"] : ["Distrito de " + p.distrito])],
       105,
       40,
       { align: "center" },
@@ -70,7 +71,13 @@ export async function build(m: Case, p: Profile) {
   doc.setFont("times","bold").setFontSize(10)
     .text("VISTO",168,11,{align:"center"})
     .setFont("times","normal").text("O Secretário " + (p.nivel_emissao || "Distrital"),168,15.5,{align:"center"})
-    .setDrawColor(55).line(143,27,193,27);
+    .setDrawColor(55).line(143,23,193,23);
+  if(p.secretario){
+    doc.setFont("times","bold").setFontSize(9);
+    let size=9;
+    while(doc.splitTextToSize(p.secretario,52).length>2 && size>6)doc.setFontSize(--size);
+    doc.text(doc.splitTextToSize(p.secretario,52),168,26.5,{align:"center",lineHeightFactor:1.05});
+  }
   doc.setDrawColor(165, 22, 35).line(16, 56, 194, 56);
   doc
     .setFont("times", "bold")
@@ -158,7 +165,7 @@ export async function build(m: Case, p: Profile) {
   return doc.output("blob");
 }
 export async function output(m: Case, _p: Profile, print: boolean) {
-  const b = await build(m, m.id===demoId ? {..._p,distrito:m.distrito,nivel_emissao:"Distrital"} : await api<Profile>("perfil"));
+  const b = await build(m, await issuingOffice());
   if (!print) return saveBlob(b, m.id===demoId?"DEMO-Manuel-Matola.pdf":"Processo-" + m.numero + ".pdf");
   const frame = document.createElement("iframe");
   frame.style.cssText = "position:fixed;width:1px;height:1px;bottom:0;right:0";

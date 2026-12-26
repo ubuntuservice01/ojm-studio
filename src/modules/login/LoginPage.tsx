@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { LockKeyhole, LogIn, Rocket, ShieldCheck, UserRound } from "lucide-react";
+import { LockKeyhole, LogIn, ShieldCheck, UserRound } from "lucide-react";
 import "./login.css";
-import { verifyAccount, type PreviewAccount } from "./account-auth";
+import { api, db } from "../members/api";
+import type { Profile } from "../members/model";
+import type { PreviewAccount } from "./account-auth";
 
-export function LoginPage({ onDemo, onAccount, onMembers }: { onMembers?: () => void; onDemo: () => void; onAccount?: (account: PreviewAccount) => void }) {
-  const [confirmed, setConfirmed] = useState(false);
+export function LoginPage({ onAccount }: { onAccount: (account: PreviewAccount & {profile: Profile}) => void }) {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -18,9 +19,16 @@ export function LoginPage({ onDemo, onAccount, onMembers }: { onMembers?: () => 
     setNotice("");
     form.reset();
     try {
-      onAccount(await verifyAccount(email, password));
+      const {data, error} = await db.auth.signInWithPassword({email:email.trim(), password});
+      if (error || !data.session) {
+        setNotice(error?.code === "email_not_confirmed" ? "Confirme o seu e-mail antes de entrar." : "Verifique o e-mail e a palavra-passe.");
+        return;
+      }
+      const profile = await api<Profile>("perfil");
+      onAccount({id:data.user.id, email:data.user.email ?? email.trim(), profile});
     } catch {
-      setNotice("Não foi possível iniciar sessão. Verifique o e-mail, a palavra-passe e a ligação à Internet.");
+      await db.auth.signOut({scope:"local"});
+      setNotice("Não foi possível validar o perfil. Verifique a ligação ou contacte o administrador.");
     } finally {
       setBusy(false);
     }
@@ -40,7 +48,7 @@ export function LoginPage({ onDemo, onAccount, onMembers }: { onMembers?: () => 
             <label className="sg-login-field">
               <UserRound className="sg-login-icon" aria-hidden="true" fill="currentColor"/>
               <span className="sr-only">Utilizador</span>
-              <input name="email" type="email" placeholder="Utilizador" autoComplete="username" required disabled={!onAccount || busy}/>
+              <input name="email" type="email" placeholder="E-mail" autoComplete="username" required disabled={!onAccount || busy}/>
             </label>
             <label className="sg-login-field">
               <LockKeyhole className="sg-login-icon" aria-hidden="true"/>
@@ -48,19 +56,11 @@ export function LoginPage({ onDemo, onAccount, onMembers }: { onMembers?: () => 
               <input name="password" placeholder="Palavra-passe" type="password" autoComplete="current-password" required disabled={!onAccount || busy}/>
             </label>
             <div className="sg-login-options">
-              <label><input type="checkbox" disabled/> Lembrar-me</label>
+
               <button className="sg-login-link" type="button" onClick={()=>setNotice("Para recuperar a palavra-passe, contacte o administrador do SG-OJM.")}>Esqueceu a palavra-passe?</button>
             </div>
             <button className="sg-login-submit" type="submit" disabled={!onAccount || busy}><LogIn size={30}/> {busy ? "A validar..." : "Entrar"}</button>
-            <p className="sg-login-note">{onAccount ? "Acesso por e-mail e palavra-passe de uma conta autorizada. O painel continua a utilizar exclusivamente dados fictícios." : "Ambiente de demonstração. Não introduza credenciais ou dados pessoais reais. A autenticação encontra-se desactivada."}</p>
-            {notice&&<p className="sg-login-note" role="status">{notice}</p>}
-            {onMembers && <button type="button" className="w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 font-semibold text-red-800 hover:bg-red-100" onClick={onMembers}>Processo Individual de Membro</button>}
-            <div className="sg-login-or">OU</div>
-            <label className="sg-login-consent"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Confirmo que utilizarei apenas exemplos fictícios.</label>
-            <button type="button" className="sg-login-dev" disabled={!confirmed || busy} onClick={()=>{if(confirmed)onDemo();}}>
-              <Rocket size={36} color="#0068d9" aria-hidden="true"/>
-              <span>Login de Desenvolvimento<small>(Apenas para ambiente de testes)</small></span>
-            </button>
+            {notice&&<p className="sg-login-note" role="alert">{notice}</p>}
             <footer className="sg-login-footer"><ShieldCheck size={20} aria-hidden="true"/><span>SG-OJM © 2026 | Desenvolvido por <a href="https://ubuntuservice.digital/" target="_blank" rel="noopener noreferrer" className="sg-login-company underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-red-700">Ubuntu Service, Limitada</a></span></footer>
           </form>
         </section>

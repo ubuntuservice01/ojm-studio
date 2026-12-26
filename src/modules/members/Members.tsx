@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Search, Printer, Download, Plus, ShieldCheck } from "lucide-react";
-import { api, db, getFile, saveBlob } from "./api";
+import { Search, Printer, Download, Plus } from "lucide-react";
+import { api, getFile, saveBlob } from "./api";
 import { Editor } from "./Editor";
 import { Photo } from "./Photo";
 import {
@@ -140,32 +140,19 @@ function Detail({
   );
 }
 
-export default function Members({ exit }: { exit: () => void }) {
-  const [profile, setProfile] = useState<Profile | null>(null),
-    [editing, setEditing] = useState(false),
+export default function Members({profile}:{profile:Profile}) {
+  const [editing, setEditing] = useState(false),
     [m, setM] = useState<Case | null>(null);
   const [query, setQuery] = useState(""),
     [hits, setHits] = useState<Hit[]>([]),
     [offset, setOffset] = useState(0);
   const [error, setError] = useState(""),
-    [busy, setBusy] = useState(false),
-    [newUser, setNew] = useState(false),
-    [msg, setMsg] = useState("");
-  useEffect(() => {
-    const { data } = db.auth.onAuthStateChange((e) => {
-      if (e === "SIGNED_OUT") {
-        setProfile(null);
-        setM(null);
-        setHits([]);
-        setEditing(false);
-      }
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
+    [busy, setBusy] = useState(false);
+  useEffect(() => { void run(()=>search()); }, []);
   async function run(task: () => Promise<void>) {
     setBusy(true);
     setError("");
-    setMsg("");
+
     try {
       await task();
     } catch (e) {
@@ -179,114 +166,17 @@ export default function Members({ exit }: { exit: () => void }) {
     setHits(results);
     setOffset(n);
   }
-  async function login(form: FormData) {
-    const credentials = {
-      email: String(form.get("email")).trim(),
-      password: String(form.get("password")),
-    };
-    const { data, error } = newUser
-      ? await db.auth.signUp({
-          ...credentials,
-          options: { emailRedirectTo: location.origin },
-        })
-      : await db.auth.signInWithPassword(credentials);
-    if (error)
-      throw Error(
-        "Verifique o e-mail, a confirmação da conta e a palavra-passe.",
-      );
-    if (!data.session) {
-      setNew(false);
-      setMsg(
-        "Consulte o seu e-mail para confirmar a conta. Depois volte para entrar.",
-      );
-      return;
-    }
-    try {
-      const p = await api<Profile>("perfil");
-      setProfile(p);
-      await search();
-    } catch (e) {
-      await db.auth.signOut({ scope: "local" });
-      throw e;
-    }
-  }
   function back() {
     setM(null);
     setEditing(false);
     void run(() => search(offset));
   }
   return (
-    <main className="pim min-h-screen bg-slate-50 text-slate-900">
-      <header className="bg-red-800 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
-          <img src="/branding/OJM_Emblem.svg.webp" alt="OJM" className="h-12" />
-          <div className="flex-1">
-            <div className="text-xs uppercase tracking-wider">
-              {profile
-                ? profile.distrito + " · " + profile.perfil
-                : "SG-OJM · Acesso reservado"}
-            </div>
-            <h1 className="font-bold text-lg">Processo Individual de Membro</h1>
-          </div>
-          <button
-            disabled={busy}
-            onClick={() =>
-              void run(async () => {
-                if (
-                  editing &&
-                  !confirm("Sair e perder alterações por guardar?")
-                )
-                  return;
-                await db.auth.signOut({ scope: "local" });
-                exit();
-              })
-            }
-          >
-            {profile ? "Sair" : "Voltar"}
-          </button>
-        </div>
-      </header>
-      <div className="max-w-5xl mx-auto p-4 sm:p-7 space-y-4">
+    <section className="pim text-slate-900">
+      <div className="space-y-4">
+        <p>{profile.distrito} · {profile.perfil}</p>
         {error && <p role="alert">{error}</p>}
-        {msg && <p role="status">{msg}</p>}
-        {!profile ? (
-          <form
-            className="box mx-auto max-w-md space-y-5 mt-10"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const form = new FormData(e.currentTarget);
-              void run(() => login(form));
-            }}
-          >
-            <ShieldCheck className="text-red-800" />
-            <h2>{newUser ? "Activar conta autorizada" : "Iniciar sessão"}</h2>
-            <p>Utilize o e-mail autorizado pela organização.</p>
-            <label>
-              E-mail
-              <input name="email" type="email" autoComplete="email" required />
-            </label>
-            <label>
-              Palavra-passe
-              <input
-                name="password"
-                type="password"
-                autoComplete={newUser ? "new-password" : "current-password"}
-                minLength={newUser ? 10 : 1}
-                required
-              />
-            </label>
-            <button className="primary w-full" disabled={busy}>
-              {busy ? "A validar…" : newUser ? "Activar conta" : "Entrar"}
-            </button>
-            <button
-              className="w-full"
-              type="button"
-              onClick={() => setNew(!newUser)}
-            >
-              {newUser ? "Já tenho conta" : "Primeiro acesso"}
-            </button>
-          </form>
-        ) : editing ? (
+        {editing ? (
           <Editor
             start={m}
             profile={profile}
@@ -369,6 +259,6 @@ export default function Members({ exit }: { exit: () => void }) {
           </fieldset>
         )}
       </div>
-    </main>
+    </section>
   );
 }

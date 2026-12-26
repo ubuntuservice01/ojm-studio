@@ -14,8 +14,8 @@ async function embeddedLogo(path:string,mime:string):Promise<string>{
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>typeof reader.result==="string"?resolve(reader.result):reject(new Error("Logótipo inválido"));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file);});
 }
 async function renderDocument(kind:SampleDocument,options:ReportOptions){
- const [logo,frelimo]=await Promise.all([embeddedLogo("/branding/OJM_Emblem.svg.webp","image/webp"),embeddedLogo("/frelimo-01-scaled.png","image/png")]);
- return sampleHtml(kind,logo,generated(),options,frelimo);
+ const [logo,frelimo,national]=await Promise.all([embeddedLogo("/branding/OJM_Emblem.svg.webp","image/webp"),embeddedLogo("/frelimo-01-scaled.png","image/png"),embeddedLogo("/branding/images.png","image/png")]);
+ return sampleHtml(kind,logo,generated(),options,frelimo,national);
 }
 function download(content:string,mime:string,name:string){
  const url=URL.createObjectURL(new Blob([content],{type:mime}));

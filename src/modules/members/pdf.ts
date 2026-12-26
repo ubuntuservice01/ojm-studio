@@ -1,3 +1,4 @@
+import {demoId} from "./example";
 import { jsPDF } from "jspdf";
 import { autoTable } from "jspdf-autotable";
 import {
@@ -64,7 +65,7 @@ export async function build(m: Case, p: Profile) {
       40,
       { align: "center" },
     );
-  const issuer = p.nome_emissor || p.uid || "Utilizador autorizado";
+  const issuer = m.id===demoId ? "Utilizador de demonstração" : p.nome_emissor || p.uid || "Utilizador autorizado";
   const stamp = new Date().toLocaleString("pt-PT",{ timeZone:"Africa/Maputo",dateStyle:"short",timeStyle:"short" });
   doc.setFont("times","bold").setFontSize(10)
     .text("VISTO",168,11,{align:"center"})
@@ -143,6 +144,7 @@ export async function build(m: Case, p: Profile) {
     .text(p.perfil,105,y+34,{align:"center"});
   for (let i = 1; i <= doc.getNumberOfPages(); i++) {
     doc.setPage(i);
+    if(m.id===demoId)doc.setFont("helvetica","bold").setFontSize(9).setTextColor(164,18,34).text("DEMONSTRAÇÃO · SEM VALIDADE OFICIAL",105,9,{align:"center"});
     doc.setFillColor(167,25,32).rect(16,276,59,1,"F")
       .setFillColor(234,179,8).rect(75,276,60,1,"F")
       .setFillColor(0,107,69).rect(135,276,59,1,"F");
@@ -156,8 +158,8 @@ export async function build(m: Case, p: Profile) {
   return doc.output("blob");
 }
 export async function output(m: Case, _p: Profile, print: boolean) {
-  const b = await build(m, await api<Profile>("perfil"));
-  if (!print) return saveBlob(b, "Processo-" + m.numero + ".pdf");
+  const b = await build(m, m.id===demoId ? {..._p,distrito:m.distrito,nivel_emissao:"Distrital"} : await api<Profile>("perfil"));
+  if (!print) return saveBlob(b, m.id===demoId?"DEMO-Manuel-Matola.pdf":"Processo-" + m.numero + ".pdf");
   const frame = document.createElement("iframe");
   frame.style.cssText = "position:fixed;width:1px;height:1px;bottom:0;right:0";
   frame.src = URL.createObjectURL(b);

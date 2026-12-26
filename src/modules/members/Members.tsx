@@ -1,3 +1,4 @@
+import {demoCase,demoId} from "./example";
 import { useEffect, useState } from "react";
 import { Search, Printer, Download, Plus } from "lucide-react";
 import { api, getFile, saveBlob } from "./api";
@@ -46,7 +47,7 @@ function Detail({
   }
   function exportCase(print: boolean) {
     return run(async () => {
-      const fresh = await api<Case>(print ? "impressão" : "PDF", { id: m.id });
+      const fresh = m.id===demoId ? m : await api<Case>(print ? "impressão" : "PDF", { id: m.id });
       await (await import("./pdf")).output(fresh, p, print);
     });
   }
@@ -54,7 +55,7 @@ function Detail({
     <fieldset disabled={busy} className="space-y-4 min-w-0">
       <div className="flex flex-wrap gap-2">
         <button onClick={back}>← Pesquisa</button>
-        {p.perfil !== "consulta" && (
+        {m.id!==demoId && p.perfil !== "consulta" && (
           <button className="primary" onClick={edit}>
             {m.draft ? "Continuar rascunho" : "Editar"}
           </button>
@@ -69,7 +70,7 @@ function Detail({
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
-      <section className="box flex items-center gap-4">
+      {m.id===demoId&&<p role="alert">Demonstração · Dados fictícios sem validade oficial</p>}<section className="box flex items-center gap-4">
         <Photo id={m.id} path={f.photo} />
         <div>
           <p>
@@ -192,7 +193,7 @@ export default function Members({profile}:{profile:Profile}) {
         ) : (
           <fieldset disabled={busy} className="space-y-4 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2>Processos e rascunhos</h2>
+              <h2>Processos e rascunhos</h2><button onClick={()=>setM(demoCase(profile))}>Perfil fictício · Manuel António Matola</button>
               {profile.perfil !== "consulta" && (
                 <button className="primary" onClick={() => setEditing(true)}>
                   <Plus size={16} />

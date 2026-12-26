@@ -1,3 +1,4 @@
+import {demoId,demoFile} from "./example";
 import { createClient } from "@supabase/supabase-js";
 export const db = createClient(
   "https://gazfzqmdjfvboxaajgkj.supabase.co",
@@ -40,6 +41,7 @@ export async function upload(id: string, file: Blob) {
   return path;
 }
 export async function getFile(id: string, path: string, photo = false) {
+  if(id===demoId)return demoFile(path);
   await api(photo ? "fotografia" : "documento", { id, path });
   const { data, error } = await bucket.createSignedUrl(path, 60);
   if (error) throw error;

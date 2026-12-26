@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { DemoStudio } from "@/modules/demo/DemoStudio";
 import { LoginPage } from "@/modules/login/LoginPage";
@@ -15,9 +15,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const Members = lazy(() => import("@/modules/members/Members"));
+
 function Index() {
+  const [members, setMembers] = useState(false);
   const [demo, setDemo] = useState(false);
   const [account, setAccount] = useState<PreviewAccount | null>(null);
-  if (demo) return <DemoStudio account={account} onExit={()=>{setDemo(false);setAccount(null);}}/>;
-  return <LoginPage onDemo={()=>{setAccount(null);setDemo(true);}} onAccount={value=>{setAccount(value);setDemo(true);}}/>;
+  if (members) return <Suspense fallback={<p className="p-6">A abrir processos…</p>}><Members exit={()=>setMembers(false)}/></Suspense>;
+  if (demo) return <DemoStudio onMembers={()=>setMembers(true)} account={account} onExit={()=>{setDemo(false);setAccount(null);}}/>;
+  return <LoginPage onMembers={()=>setMembers(true)} onDemo={()=>{setAccount(null);setDemo(true);}} onAccount={value=>{setAccount(value);setDemo(true);}}/>;
 }

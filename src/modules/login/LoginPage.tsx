@@ -3,7 +3,7 @@ import { LockKeyhole, LogIn, Rocket, ShieldCheck, UserRound } from "lucide-react
 import "./login.css";
 import { verifyAccount, type PreviewAccount } from "./account-auth";
 
-export function LoginPage({ onDemo, onAccount }: { onDemo: () => void; onAccount?: (account: PreviewAccount) => void }) {
+export function LoginPage({ onDemo, onAccount, onMembers }: { onMembers?: () => void; onDemo: () => void; onAccount?: (account: PreviewAccount) => void }) {
   const [confirmed, setConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -54,6 +54,7 @@ export function LoginPage({ onDemo, onAccount }: { onDemo: () => void; onAccount
             <button className="sg-login-submit" type="submit" disabled={!onAccount || busy}><LogIn size={30}/> {busy ? "A validar..." : "Entrar"}</button>
             <p className="sg-login-note">{onAccount ? "Acesso por e-mail e palavra-passe de uma conta autorizada. O painel continua a utilizar exclusivamente dados fictícios." : "Ambiente de demonstração. Não introduza credenciais ou dados pessoais reais. A autenticação encontra-se desactivada."}</p>
             {notice&&<p className="sg-login-note" role="status">{notice}</p>}
+            {onMembers && <button type="button" className="w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 font-semibold text-red-800 hover:bg-red-100" onClick={onMembers}>Processo Individual de Membro</button>}
             <div className="sg-login-or">OU</div>
             <label className="sg-login-consent"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Confirmo que utilizarei apenas exemplos fictícios.</label>
             <button type="button" className="sg-login-dev" disabled={!confirmed || busy} onClick={()=>{if(confirmed)onDemo();}}>
